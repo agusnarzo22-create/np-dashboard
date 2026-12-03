@@ -171,6 +171,41 @@ np_css <- HTML("
   .np-hero .np-page-meta { color: rgba(255,255,255,.68); margin-top: 9px; }
   .np-hero-credit { position: absolute; right: 16px; bottom: 12px; z-index: 2;
     font-size: 10px; color: rgba(255,255,255,.62); }
+  .np-hero-btn { position: relative; z-index: 2; align-self: flex-start;
+    margin-top: 14px; padding: 9px 14px; min-height: 44px;
+    border-radius: 8px; border: 1px solid rgba(255,255,255,.45);
+    background: rgba(255,255,255,.12); color: #FFFFFF;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: background 160ms ease, transform 160ms ease; }
+  .np-hero-btn:hover { background: rgba(255,255,255,.22); transform: translateY(-1px); }
+  .np-hero-btn .np-icon { width: 14px; height: 14px; margin-right: 6px;
+    vertical-align: -2px; stroke: var(--primary-soft); }
+  /* staggered entrance and a small counter animation on the KPI row */
+  @keyframes npRise { from { opacity: 0; transform: translateY(10px); }
+                      to { opacity: 1; transform: none; } }
+  .tab-pane.active .box { animation: npRise 300ms ease-out both; }
+  .tab-pane.active .row > div:nth-child(1) .box { animation-delay: 30ms; }
+  .tab-pane.active .row > div:nth-child(2) .box { animation-delay: 70ms; }
+  .tab-pane.active .row > div:nth-child(3) .box { animation-delay: 110ms; }
+  .tab-pane.active .row > div:nth-child(4) .box { animation-delay: 150ms; }
+  @keyframes npCount { from { opacity: .35; transform: translateY(5px); }
+                       to { opacity: 1; transform: none; } }
+  .small-box h3.np-count { animation: npCount 380ms cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-pane.active .box, .small-box h3.np-count, .np-ring-fg { animation: none !important; }
+  }
+  /* animated share ring inside the dark feature card */
+  .np-ring-wrap { display: flex; align-items: center; gap: 14px; margin-top: 13px; }
+  .np-ring { width: 74px; height: 74px; flex: 0 0 74px; transform: rotate(-90deg); }
+  .np-ring-bg { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 8; }
+  .np-ring-fg { fill: none; stroke: var(--primary-soft); stroke-width: 8;
+                stroke-linecap: round; animation: npRing 900ms ease-out; }
+  @keyframes npRing { from { stroke-dashoffset: 201.06; } to { stroke-dashoffset: 0; } }
+  .np-ring-value { font-family: var(--font-serif); font-size: 30px; line-height: 1;
+                   color: var(--primary-soft); }
+  .np-ring-label { font-size: 11.5px; color: #AFC0AA; margin-top: 5px; }
+  .np-ring-temp { font-size: 12px; color: #AFC0AA; margin: 12px 0 0; }
+  .np-ring-temp b { color: var(--primary-soft) !important; }
   /* one dark feature card keeps the lime accent without glassmorphism */
   .np-feature-wrap .box { background: #12210F !important; border-color: #2B4A2E !important; }
   .np-feature-wrap .box .box-header { border-bottom-color: rgba(255,255,255,.12) !important; }
@@ -546,6 +581,20 @@ np_js <- HTML("
     });
   }
 
+  // Replay the small rise animation only when a KPI value actually changes.
+  // Shiny replaces the whole valueBox, so this runs from the same observer.
+  function npAnimateKpi() {
+    document.querySelectorAll('.small-box h3').forEach(function (el, i) {
+      var key = i + ':' + el.textContent.trim();
+      if (el.getAttribute('data-np-anim') !== key) {
+        el.setAttribute('data-np-anim', key);
+        el.classList.remove('np-count');
+        void el.offsetWidth;
+        el.classList.add('np-count');
+      }
+    });
+  }
+
   // Thin line at the top of the panel while Shiny recomputes a filter.
   function npBusyBar() {
     if (document.querySelector('.np-busy')) return;
@@ -579,7 +628,8 @@ np_js <- HTML("
     npEnsureVeil();
     npSemantics();
     npBusyBar();
-    new MutationObserver(function () { npApplyLang(); npSemantics(); })
+    npAnimateKpi();
+    new MutationObserver(function () { npApplyLang(); npSemantics(); npAnimateKpi(); })
       .observe(document.body, { childList: true, subtree: true });
   });
 ")
@@ -1203,6 +1253,16 @@ server <- function(input, output, session) {
       updateSelectInput(session, "focus_park", selected = input$mp_pick)
   }, ignoreInit = TRUE)
 
+  # The hero's "See this park on the map" button carries the featured park
+  # into the Map tab instead of leaving it as decoration.
+  observeEvent(input$hero_to_map, {
+    id <- input$hero_to_map
+    if (is.null(id)) return(invisible(NULL))
+    updateSelectInput(session, "mp_pick", selected = id)
+    updateSelectInput(session, "focus_park", selected = id)
+    updateTabItems(session, "menu", "map")
+  }, ignoreInit = TRUE)
+
   observeEvent(input$reset_filters, {
     updateSelectInput(session, "focus_park", selected = "all")
     updateSliderInput(session, "years", value = range(YEARS))
@@ -1313,6 +1373,12 @@ server <- function(input, output, session) {
       tags$p(class = "np-page-meta",
              lang_pick("63 national parks · 7,560 park-months · January 2016 - December 2025",
                        "63 taman nasional · 7.560 taman-bulan · Januari 2016 - Desember 2025", lg)),
+      tags$button(
+        type = "button", class = "np-hero-btn", `data-park` = pid,
+        onclick = "Shiny.setInputValue('hero_to_map', this.getAttribute('data-park'), {priority:'event'})",
+        tags$svg(class = "np-icon", `aria-hidden` = "true", tags$use(href = "#np-map")),
+        lang_pick("See this park on the map", "Lihat taman ini di peta", lg)
+      ),
       tags$span(class = "np-hero-credit",
                 paste0(lang_pick("Photo: ", "Foto: ", lg), credit, " / ", lic))
     )
@@ -1392,17 +1458,24 @@ server <- function(input, output, session) {
     temp  <- DATA$m1_coef$estimate[DATA$m1_coef$term == "temp_c"]
     temps <- DATA$m1_coef$estimate[DATA$m1_coef$term == "temp_sq"]
     turn  <- -temp / (2 * temps)
+    dash <- 2 * pi * 32 * share / 100
     HTML(sprintf(
       "<p style='font-size:13.5px;line-height:1.6;margin:0;'>%s</p>
-       <div class='np-grid' style='margin-top:10px;'>
-         <div class='np-cell'><span>%s</span><b>%s%%</b></div>
-         <div class='np-cell'><span>%s</span><b>%.1f &deg;C</b></div>
-       </div>",
+       <div class='np-ring-wrap'>
+         <svg class='np-ring' viewBox='0 0 80 80' aria-hidden='true'>
+           <circle class='np-ring-bg' cx='40' cy='40' r='32'></circle>
+           <circle class='np-ring-fg' cx='40' cy='40' r='32' stroke-dasharray='%.2f 201.06'></circle>
+         </svg>
+         <div><div class='np-ring-value'>%s%%</div>
+              <div class='np-ring-label'>%s</div></div>
+       </div>
+       <p class='np-ring-temp'>%s: <b>%.1f &deg;C</b></p>",
       lang_pick(sprintf("Climate explains <b>%s%%</b> of the within-park variation in monthly visits. Once park fixed effects and seasonality are held constant, the four national economic variables add almost nothing.",
                    share_txt),
            sprintf("Iklim menjelaskan <b>%s%%</b> dari variasi kunjungan bulanan di dalam taman. Setelah efek tetap taman dan musiman ditahan konstan, keempat variabel ekonomi nasional hampir tidak menambah apa pun.", share_txt), lg),
-      lang_pick("Share of explained variation from climate", "Porsi variasi terjelaskan dari iklim", lg),
+      dash,
       share_txt,
+      lang_pick("Share of explained variation from climate", "Porsi variasi terjelaskan dari iklim", lg),
       lang_pick("Visits peak at about", "Kunjungan memuncak pada sekitar", lg),
       turn))
   })

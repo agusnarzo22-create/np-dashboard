@@ -180,6 +180,7 @@ Detail lengkap ada di [`docs/DASHBOARD_SPEC.md`](docs/DASHBOARD_SPEC.md).
 | **KPI summary cards** | Halaman Overview: total kunjungan, rata-rata per taman-bulan, taman terpadat, perubahan vs 2016–2019. Kartu perhitungan di halaman Determinants (5) dan Economic Value (3). |
 | **Dynamic filters di sidebar** | *Focus on one park*, rentang tahun, 12 bulan, wilayah, jenis taman, UNESCO, reset. Berlaku pada halaman 1–5 dan peta. |
 | **Interactive charts** | 25 grafik Plotly (hover, zoom, legenda, toolbar saat kursor di atas grafik), 1 peta Leaflet (klik marker → profil taman), 13 tabel DataTables (sortir, cari, halaman). |
+| **Micro-interactions** | Kartu masuk bertahap saat tab dibuka, angka KPI beranimasi saat filter berubah, tombol hero *See this park on the map*, dan cincin progres 99,5% di kartu Main finding. Semua mengikuti `prefers-reduced-motion`. |
 | **Insight & data table** | 16 kotak "How to read…", 4 kotak intisari bertanda **Insight**, tabel koefisien/uji/peringkat, dan 3 unduhan CSV. |
 
 ---

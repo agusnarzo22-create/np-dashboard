@@ -53,3 +53,14 @@ Belum ada kode yang diubah dari analisis ini. Konfirmasi dulu apakah pita hero f
 ## 5. Tindak lanjut — 2026-12-04
 
 Setelah melihat hasil awal, pengguna meminta desain yang **lebih unik** dan menyerahkan keputusan visual kepada asisten. Rekomendasi konservatif di §3 diperbarui: yang diterapkan adalah **chrome hijau hutan gelap + pill aktif limau + pita foto taman ber-kredit di Overview + satu kartu gelap "Main finding"**. Kartu kaca, neon baru, dan dark mode penuh tetap tidak dipakai. Kontras sidebar gelap terukur 8,09–15,36:1; detail ada di `docs/DESIGN_AUDIT.md` §11.
+
+## 6. Interaksi bergaya reel — 2026-12-04
+
+Permintaan berikutnya: **"Bisa buat lebih interaktif lagi seperti reel yang kukirimkan?"** Adaptasi yang dipakai bukan transisi penuh ala reel, melainkan empat gerakan kecil yang tidak mengganggu analisis:
+
+1. **Kartu masuk bertahap** — `.tab-pane.active .box` naik 10 px dengan jeda 30–150 ms per kolom saat tab dibuka.
+2. **Angka KPI berdenyut saat nilai berubah** — `npAnimateKpi()` membandingkan `data-np-anim` dengan teks KPI, lalu memutar animasi hanya ketika filter mengubah angka.
+3. **Hero bisa diklik** — tombol *See this park on the map* mengirim `hero_to_map` lewat `Shiny.setInputValue()`, mengisi `mp_pick` dan `focus_park`, lalu membuka tab **Map & Parks**.
+4. **Cincin progres 99,5%** — kartu gelap Main finding memakai SVG `stroke-dasharray` yang terisi saat halaman dimuat; angka tetap tersedia sebagai teks untuk pembaca layar.
+
+Semua animasi dimatikan dengan `prefers-reduced-motion: reduce`. Verifikasi headless di 1500×1100 dan 375×812: 10 tab tanpa error, hero button memindahkan tab dan selector ke `acadia`, tidak ada horizontal overflow, serta console bersih.
