@@ -104,11 +104,11 @@ np_css <- HTML("
     --radius-card:12px; --radius-shell:28px; --radius-chip:8px; --radius-badge:6px;
     --font-serif:'Instrument Serif', Georgia, serif;
     --font-sans:'Inter', 'Segoe UI', sans-serif;
-    --font-brand:'Poppins', Inter, sans-serif;
+    --font-brand:'Inter', 'Segoe UI', sans-serif;
   }
   body, .wrapper, .content-wrapper, .right-side {
     font-family: var(--font-sans) !important; color: var(--text-primary);
-    background: var(--bg-app) !important;
+    font-size: 15px; background: var(--bg-app) !important;
   }
   /* solid grey canvas makes the white sidebar and the white main panel
      read as two separate surfaces, as in the reference */
@@ -116,6 +116,7 @@ np_css <- HTML("
   h1, h2, h3, h4, h5, h6, .box-title, .small-box h3 { font-family: var(--font-sans) !important; }
   @keyframes npFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   .tab-pane.active { animation: npFade 180ms ease-out; }
+  @media (prefers-reduced-motion: reduce) { .tab-pane.active { animation: none; } }
   :focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px !important; }
 
   /* no top bar: the sidebar and the main panel start at the top of the page */
@@ -144,17 +145,17 @@ np_css <- HTML("
 
   /* project title block: the topic and the period must be readable in the
      first screen, before any chart */
-  .np-page-title { padding: 18px 20px 6px; }
+  .np-page-title { padding: 22px 22px 10px; }
   .np-page-title h1 {
-    font-family: var(--font-serif) !important; font-size: 27px; font-weight: 400;
-    letter-spacing: -.4px; color: var(--text-primary); margin: 0 0 4px; line-height: 1.15;
+    font-family: var(--font-serif) !important; font-size: 34px; font-weight: 400;
+    letter-spacing: -.5px; color: var(--text-primary); margin: 0 0 5px; line-height: 1.1;
   }
-  .np-page-title p { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+  .np-page-title p { font-size: 13.5px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
   .np-page-title .np-page-meta {
-    font-size: 11px; color: #979D98; margin-top: 6px; letter-spacing: .01em;
+    font-size: 12px; color: #5F6661; margin-top: 7px; letter-spacing: .01em;
   }
   .np-tag {
-    display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .09em;
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
     text-transform: uppercase; color: var(--primary); background: var(--primary-tint);
     border-radius: 5px; padding: 2px 6px; margin-right: 8px; vertical-align: 1px;
   }
@@ -165,7 +166,7 @@ np_css <- HTML("
     box-shadow: 0 18px 50px rgba(24,45,35,.10), 0 1px 2px rgba(0,0,0,.04);
     overflow: hidden; background: #fff !important;
   }
-  .content { padding: 20px 22px 28px; }
+  .content { padding: 22px 24px 30px; }
   /* FinPilot card grid: 16px gutters instead of Bootstrap's 30px */
   .content .row { margin-left: -8px; margin-right: -8px; }
   .content .row > div[class*=\"col-\"] { padding: 8px; }
@@ -174,9 +175,9 @@ np_css <- HTML("
   .main-sidebar { width: 220px !important; background-color: #fff !important;
                   border-right: 0 !important; padding-top: 0 !important; }
   .sidebar-menu > li > a {
-    color: #7C827D !important; font-size: 12.5px; font-weight: 500;
+    color: #5F6661 !important; font-size: 13px; font-weight: 500;
     letter-spacing: -.1px; border-radius: 10px; margin: 2px 10px; padding: 0 11px;
-    height: 36px; display: flex; align-items: center; gap: 9px;
+    height: 44px; display: flex; align-items: center; gap: 9px;
     border: 1px solid transparent !important;
     transition: background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
   }
@@ -194,7 +195,7 @@ np_css <- HTML("
   .sidebar-menu > li > a > span .np-icon { color: currentColor; }
   /* section headers and separators, as in the reference sidebar */
   .sidebar-menu .np-menu-head {
-    color: #979D98 !important; font-size: 10.5px; font-weight: 600;
+    color: #5F6661 !important; font-size: 11.5px; font-weight: 600;
     letter-spacing: .01em; text-transform: none; margin: 14px 19px 3px;
     height: auto; padding: 0;
   }
@@ -212,8 +213,8 @@ np_css <- HTML("
   }
   .box:hover { border-color: #D6DBD8; }
   .box-header { padding: 16px 20px 10px; border-bottom: 1px solid #F3F5F3; }
-  .box-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-  .box-body { padding: 18px 20px; }
+  .box-title { font-size: 17px !important; font-weight: 600; color: var(--text-primary); }
+  .box-body { padding: 20px 22px; }
 
   /* KPI cards */
   .small-box {
@@ -221,16 +222,20 @@ np_css <- HTML("
     box-shadow: 0 1px 2px rgba(0,0,0,.04); background: #fff !important;
     color: var(--text-primary) !important;
   }
-  .small-box > .inner { padding: 16px 20px; text-align: left !important; }
-  .small-box h3 { color: var(--text-primary); font-size: 26px; font-weight: 700; letter-spacing: -.5px;
-                  margin: 2px 0 6px; }
-  .small-box p { color: var(--text-secondary); font-size: 11px; font-weight: 500; margin: 0; }
+  .small-box > .inner { padding: 18px 20px; text-align: left !important; }
+  /* The serif display number is the one signature element: it echoes the page
+     title and deliberately makes the KPI row the second thing the eye lands on. */
+  .small-box h3 { color: var(--text-primary); font-family: var(--font-serif) !important;
+                  font-size: 40px; font-weight: 400; letter-spacing: -1.1px;
+                  line-height: 1.05; margin: 2px 0 7px; }
+  .small-box p { color: var(--text-secondary); font-size: 12px; font-weight: 500; margin: 0; }
   .small-box .icon, .small-box .icon-large { color: var(--primary-tint) !important; }
   .small-box .icon-large { right: 16px; top: 14px; font-size: 34px; opacity: .55; }
   /* long park names must wrap instead of being clipped by the narrow KPI card */
-  .small-box h3 .np-kpi-name { display: block; white-space: normal; font-size: 17px;
+  .small-box h3 .np-kpi-name { display: block; white-space: normal; font-family: var(--font-serif) !important;
+                               font-size: 22px; font-weight: 400; letter-spacing: -.3px;
                                line-height: 1.15; overflow-wrap: break-word; }
-  .small-box > .small-box-footer { background: #F8FAF8; color: var(--primary); font-size: 11px; }
+  .small-box > .small-box-footer { background: #F8FAF8; color: var(--primary); font-size: 12px; }
 
   /* controls */
   .btn { border-radius: var(--radius-chip); font-family: var(--font-sans); font-size: 12px; font-weight: 500; }
@@ -241,16 +246,16 @@ np_css <- HTML("
     font-family: var(--font-sans) !important; font-size: 12px !important;
     color: var(--text-primary) !important; box-shadow: none !important;
   }
-  .selectize-control.single .selectize-input { padding: 7px 10px; }
+  .selectize-control.single .selectize-input { padding: 9px 10px; }
   .checkbox label, .radio label { font-size: 12px; color: var(--text-secondary); }
 
   /* filters: compact blocks with hairline separators */
   .np-filters { padding: 4px 14px 14px; }
-  .np-filter-title { color: #979D98; font-size: 10.5px; font-weight: 600;
+  .np-filter-title { color: #5F6661; font-size: 11.5px; font-weight: 600;
                      letter-spacing: .01em; margin: 2px 5px 8px; }
   .np-filter-block { margin-bottom: 2px; }
   .np-filters .form-group { margin-bottom: 10px; }
-  .np-filters label { color: var(--text-secondary) !important; font-size: 10.5px; font-weight: 600;
+  .np-filters label { color: var(--text-secondary) !important; font-size: 11.5px; font-weight: 600;
                       margin-bottom: 2px; text-transform: uppercase; letter-spacing: .5px; }
   /* breathing room between a filter label and the control below it */
   .np-filters label.control-label { display: block; margin-bottom: 10px !important; }
@@ -271,15 +276,16 @@ np_css <- HTML("
   }
   .np-filters .checkbox, .np-filters .radio { margin: 0 !important; }
   .np-reset .btn { width: 100%; margin: 0 !important; box-sizing: border-box;
-                   padding-left: 4px; padding-right: 4px; font-size: 11px; white-space: nowrap; }
-  .np-filter-note { color: var(--text-secondary); font-size: 10px; line-height: 1.45;
+                   min-height: 36px; padding-left: 4px; padding-right: 4px;
+                   font-size: 11.5px; white-space: nowrap; }
+  .np-filter-note { color: var(--text-secondary); font-size: 11.5px; line-height: 1.5;
                     margin: 10px 5px 0; }
   .np-filters .irs-bar, .np-filters .irs-bar-edge { background: var(--primary); border-color: var(--primary); }
   .np-filters .irs-from, .np-filters .irs-to, .np-filters .irs-single { background: var(--primary-tint); color: var(--text-primary); }
   .np-filters .irs-slider { background: var(--primary); border-color: var(--primary); }
 
   /* shared pieces */
-  .np-note { color: var(--text-secondary); font-size: 11px; margin: 8px 0 0; line-height: 1.5; }
+  .np-note { color: var(--text-secondary); font-size: 12.5px; margin: 9px 0 0; line-height: 1.6; }
   /* Overview problem statement: prose left, facts right, so the first card
      does not consume half a screen of vertical space. */
   .np-problem { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
@@ -294,7 +300,7 @@ np_css <- HTML("
     padding: 11px 13px; margin: 10px 0 0;
   }
   .np-guide .gi {
-    display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .09em;
+    display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
     text-transform: uppercase; color: var(--primary); margin-bottom: 4px;
   }
   .np-guide p { font-size: 12px; line-height: 1.62; color: var(--text-secondary); margin: 0 0 7px; }
@@ -315,23 +321,23 @@ np_css <- HTML("
   .np-card { background: #fff; border: 1px solid var(--border); border-radius: 12px;
              padding: 12px 14px; margin-bottom: 10px; }
   .np-card .big { font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1.15; }
-  .np-card .lbl { font-size: 11px; color: var(--text-secondary); }
-  .np-card .formula { font-family: Consolas, monospace; font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+  .np-card .lbl { font-size: 12px; color: var(--text-secondary); }
+  .np-card .formula { font-family: Consolas, monospace; font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
   .np-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .np-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
   .np-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .np-profile-panel { max-height: 430px; overflow-y: auto; padding-right: 3px; }
   .np-photo { width: 100%; height: 145px; object-fit: cover; border-radius: 10px; background: var(--bg-muted); display: block; }
   .np-desc { font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin: 8px 0 6px; }
-  .np-credit { font-size: 10px; line-height: 1.35; color: var(--text-secondary); margin: 0 0 8px; }
+  .np-credit { font-size: 11.5px; line-height: 1.35; color: var(--text-secondary); margin: 0 0 8px; }
   .np-spark { margin-top: 6px; }
   .np-cell { background: var(--bg-muted); border-radius: var(--radius-badge); padding: 8px 10px; }
-  .np-cell span { display: block; font-size: 11px; color: var(--text-secondary); }
+  .np-cell span { display: block; font-size: 12px; color: var(--text-secondary); }
   .np-cell b { font-size: 15px; color: var(--text-primary); }
   .np-progress { height: 6px; border-radius: 99px; background: var(--bg-muted); overflow: hidden; margin: 10px 0 4px; }
   .np-progress-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width 600ms ease-out; }
   .np-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-  .badge-np { display: inline-block; padding: 3px 9px; border-radius: var(--radius-badge); font-size: 11px; font-weight: 600; }
+  .badge-np { display: inline-block; padding: 3px 9px; border-radius: var(--radius-badge); font-size: 12px; font-weight: 600; }
   .badge-ok { background: var(--positive-bg); color: var(--positive); }
   .badge-partial { background: var(--primary-tint); color: var(--primary); }
   .badge-no { background: var(--bg-muted); color: var(--text-secondary); }
@@ -344,7 +350,7 @@ np_css <- HTML("
   .navbar .form-group { margin-bottom: 0 !important; }
   .np-lang { padding: 8px 6px 0 0; }
   .np-lang .selectize-control, .np-lang select { min-width: 158px; }
-  .dataTables_wrapper { font-size: 11px; font-family: var(--font-sans); }
+  .dataTables_wrapper { font-size: 12px; font-family: var(--font-sans); }
   table.dataTable thead th { background: var(--primary-tint); color: var(--text-primary); font-weight: 600; }
   table.dataTable tbody td { border-top: 1px solid var(--border); vertical-align: top; line-height: 1.45; }
   pre.np-log { max-height: 420px; overflow: auto; font-size: 11.5px;
@@ -382,14 +388,14 @@ np_css <- HTML("
   /* collapse arrow is fixed to the viewport so it survives collapsing
      (and the mobile off-canvas state) instead of moving with the sidebar */
   .np-side-toggle {
-    position: fixed; top: 12px; left: 208px; z-index: 2000;
-    width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    position: fixed; top: 12px; left: 203px; z-index: 2000;
+    width: 34px; height: 34px; padding: 0; border-radius: 50%;
     background: #fff; border: 1px solid var(--border);
     box-shadow: 0 1px 4px rgba(42,50,41,.12); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     transition: left 200ms ease, background 180ms ease;
   }
-  body.sidebar-collapse .np-side-toggle { left: 52px; }
+  body.sidebar-collapse .np-side-toggle { left: 47px; }
   .np-side-toggle:hover { background: var(--primary-tint); }
   .np-side-arrow::before {
     content: '\\2039'; font-family: var(--font-sans); font-size: 15px;
@@ -400,7 +406,7 @@ np_css <- HTML("
   /* language menu replaces the old search box */
   .np-side-lang { padding: 4px 12px 8px; }
   .np-side-lang-label {
-    display: block; color: #979D98; font-size: 10px; font-weight: 600;
+    display: block; color: #5F6661; font-size: 11.5px; font-weight: 600;
     letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px;
   }
   .np-side-lang .selectize-control, .np-side-lang select { width: 100% !important; min-width: 0 !important; }
@@ -426,10 +432,21 @@ np_css <- HTML("
     }
     .content-wrapper,
     body.sidebar-collapse .content-wrapper { margin: 8px !important; border-radius: 18px; }
-    .np-side-toggle { left: 12px !important; top: 12px !important; }
-    body.sidebar-open .np-side-toggle { left: 212px !important; }
-    .small-box h3 { font-size: 22px; }
-    .np-page-title h1 { font-size: 21px; }
+    .np-side-toggle { left: 9px !important; top: 12px !important; }
+    body.sidebar-open .np-side-toggle { left: 204px !important; }
+    /* keep the KPI row as a 2x2 block on phones: four stacked cards push the
+       first chart below the fold and make the page feel longer than it is */
+    .np-kpi-row { display: grid !important; grid-template-columns: 1fr 1fr;
+                  gap: 10px; margin-left: 0 !important; margin-right: 0 !important; }
+    /* Bootstrap's clearfix pseudo-elements would occupy the first grid cell */
+    .np-kpi-row::before, .np-kpi-row::after { display: none !important; }
+    .np-kpi-row > div[class*=\"col-\"] { width: auto !important; float: none;
+                                       padding: 0 !important; }
+    .small-box h3 { font-size: 30px; }
+    .small-box h3 .np-kpi-name { font-size: 18px; }
+    /* the watermark icon sits under long numbers in a half-width card */
+    .small-box .icon-large { display: none !important; }
+    .np-page-title h1 { font-size: 24px; }
   }
 ")
 
@@ -604,17 +621,17 @@ ui <- dashboardPage(
           tags$p(class = "np-page-meta",
                  txt("63 national parks · 7,560 park-months · January 2016 - December 2025",
                      "63 taman nasional · 7.560 taman-bulan · Januari 2016 - Desember 2025"))),
+        fluidRow(class = "np-kpi-row",
+          valueBoxOutput("ov_kpi_total", 3),
+          valueBoxOutput("ov_kpi_avg", 3),
+          valueBoxOutput("ov_kpi_busy", 3),
+          valueBoxOutput("ov_kpi_change", 3)
+        ),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("The problem, and what this dashboard studies",
                           "Masalahnya, dan apa yang diteliti dasbor ini"),
               uiOutput("ov_problem"))
-        ),
-        fluidRow(
-          valueBoxOutput("ov_kpi_total", 3),
-          valueBoxOutput("ov_kpi_avg", 3),
-          valueBoxOutput("ov_kpi_busy", 3),
-          valueBoxOutput("ov_kpi_change", 3)
         ),
         fluidRow(
           box(width = 12, status = "primary",
