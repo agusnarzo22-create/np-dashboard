@@ -1,0 +1,64 @@
+park_id,park_name,state_name_src,year_established,area_acres,area_km2,area_flag,lat,lon,unesco,unesco_property,unesco_year,fee_status,fee_vehicle_usd,fee_person_usd,fee_annual_usd,fee_nonresident_usd,fee_note,state_code,state_name,region,distance_metro_km,park_type
+acadia,Acadia,Maine,1919,48000,194.2491082752,,44.35,-68.21,0,,,paid,35,20,70,100,Cadillac Summit Road also needs a vehicle reservation in season,ME,Maine,Northeast,319.4299622625164,Remote
+american_samoa,American Samoa,A. Samoa,1988,8256,33.4108466233344,,-14.25,-170.68,0,,,free,0,0,,,No entrance fee,AS,American Samoa,Territory,4194.399102765269,Remote
+arches,Arches,Utah,1929,7668,31.0312950469632,,38.73,-109.59,0,,,paid,30,15,55,0,,UT,Utah,West,299.3434602990257,Remote
+badlands,Badlands,South Dakota,1978,244000,987.4329670656,,43.75,-102.5,0,,,paid,30,15,55,0,,SD,South Dakota,Midwest,491.3583677387183,Remote
+big_bend,Big Bend,Texas,1944,8012,32.4234136562688,,29.25,-103.25,0,,,paid,30,15,55,0,,TX,Texas,South,417.3838673875234,Remote
+biscayne,Biscayne,Florida,1980,173000,700.1061610752,,25.65,-80.08,0,,,free,0,0,,,Docking and camping fees on Boca Chita and Elliott Keys,FL,Florida,South,16.46422564683366,Urban-adjacent
+black_canyon_of_the_gunnison,Black Canyon of the Gunnison,Colorado,1999,3075,12.44408349888,,38.57,-107.72,0,,,paid,30,15,55,0,,CO,Colorado,West,268.93513687086437,Remote
+bryce_canyon,Bryce Canyon,Utah,1928,7668,31.0312950469632,,37.59,-112.19,0,,,paid,35,20,70,100,,UT,Utah,West,306.20663045118954,Remote
+canyonlands,Canyonlands,Utah,1964,25764,104.2632088667136,,38.2,-109.93,0,,,paid,30,15,55,0,,UT,Utah,West,330.6245346129238,Remote
+capitol_reef,Capitol Reef,Utah,1971,241900,978.9345685785601,rescaled x100 (source mixed acres/hundreds of acres),38.2,-111.17,0,,,paid,20,10,35,0,,UT,Utah,West,291.28566782425355,Remote
+carlsbad_caverns,Carlsbad Caverns,New Mexico,1930,4677,18.9271474875648,,32.15,-104.56,1,Carlsbad Caverns National Park,1995,paid,,15,,0,Cavern entry needs a reservation,NM,New Mexico,West,187.1754249416584,Remote
+channel_islands,Channel Islands,California,1980,249561,1009.9375356305665,,34.01,-119.42,0,,,free,0,0,,,No entrance fee,CA,California,West,108.82991873816556,Remote
+congaree,Congaree,South Carolina,2003,26692,108.0186916267008,,33.78,-80.78,0,,,free,0,0,,,No entrance fee,SC,South Carolina,South,161.3263442780241,Remote
+crater_lake,Crater Lake,Oregon,1902,183244,741.5621582662657,,42.94,-122.11,0,,,paid,30,15,55,0,Vehicle $20 from Nov 1 to May 21,OR,Oregon,West,290.4531278022279,Remote
+cuyahoga_valley,Cuyahoga Valley,Ohio,1974,3257,13.1806113677568,,41.24,-81.55,0,,,free,0,0,,,No entrance fee,OH,Ohio,Midwest,31.181877072557345,Urban-adjacent
+death_valley,Death Valley,California,1994,3373000,13650.0467127552,,36.24,-116.82,0,,,paid,30,15,55,0,,CA,California,West,150.93551490302002,Remote
+denali,Denali,Alaska,1917,4740911,19185.786128376807,,63.33,-150.5,0,,,paid,,15,45,0,"Per-person permit only, ages 16 and up",AK,Alaska,West,2453.5874918350182,Remote
+dry_tortugas,Dry Tortugas,Florida,1935,47125,190.7081089056,,24.63,-82.87,0,,,paid,,15,,0,"Per-person fee only, ages 16 and up",FL,Florida,South,297.4789207426596,Remote
+everglades,Everglades,Florida,1934,1508976,6106.609216847462,,25.32,-80.93,1,Everglades National Park,1979,paid,35,20,70,100,,FL,Florida,South,88.91463747984524,Urban-adjacent
+gates_of_the_arctic,Gates of the Arctic,Alaska,1980,8472506,34287.01531992254,,67.78,-153.3,0,,,free,0,0,,,No entrance fee,AK,Alaska,West,2839.2832956026177,Remote
+gateway_arch,Gateway Arch,Missouri,2018,91000,368.2639344384,,38.63,-90.19,0,,,free,0,,,0,$3 of each tram or movie ticket (16+) is the entrance fee,MO,Missouri,Midwest,0.8686477642528853,Urban-adjacent
+glacier,Glacier,Montana,1910,1000000,4046.8564224,,48.76,-113.79,1,Waterton Glacier International Peace Park,1995,paid,35,20,70,100,"Winter rate Nov 1-Apr 30: $25 vehicle, $15 per person",MT,Montana,West,645.5432471744499,Remote
+glacier_bay,Glacier Bay,Alaska,1980,3280198,13274.490343043635,,58.5,-136.9,1,Kluane / Wrangell-St. Elias / Glacier Bay / Tatshenshini-Alsek,1979,free,0,0,,,No entrance fee,AK,Alaska,West,1547.0126296113392,Remote
+grand_canyon,Grand Canyon,Arizona,1919,1217262,4926.084542443469,,36.11,-112.11,1,Grand Canyon National Park,1979,paid,35,20,70,100,,AZ,Arizona,West,272.1605293450725,Remote
+grand_teton,Grand Teton,Wyoming,1929,310000,1254.525490944,,43.79,-110.68,0,,,paid,35,20,70,100,,WY,Wyoming,West,351.3093565066188,Remote
+great_basin,Great Basin,Nevada,1986,77000,311.6079445248,,38.98,-114.3,0,,,free,0,0,,,No entrance fee,NV,Nevada,West,285.4191454946993,Remote
+great_sand_dunes,Great Sand Dunes,Colorado,1932,149000,602.9816069376,,37.73,-105.51,0,,,paid,25,15,45,0,,CO,Colorado,West,228.0060539412966,Remote
+great_smoky_mountains,Great Smoky Mountains,Tennessee,1934,522427,2114.1870601851647,,35.61,-83.49,1,Great Smoky Mountains National Park,1983,free,0,0,,,"Parking tag: $5 a day, $15 a week, $40 a year",TN,Tennessee,South,222.59101534769346,Remote
+guadalupe_mountains,Guadalupe Mountains,Texas,1972,86367,349.5148486334208,,31.92,-104.87,0,,,paid,,10,35,0,"Per-person fee only, ages 16 and up",TX,Texas,South,154.0589893516052,Remote
+haleakala,Haleakala,Hawaii,1961,30183,122.1462673972992,,20.72,-156.17,0,,,paid,30,15,55,0,Vehicle pass lasts 3 days,HI,Hawaii,West,187.28482503433858,Remote
+hawaii_volcanoes,Hawaii Volcanoes,Hawaii,1916,335259,1356.7450373174017,,19.38,-155.2,1,Hawaii Volcanoes National Park,1987,paid,30,15,55,0,Annual option is the Hawai’i Tri-Park pass,HI,Hawaii,West,350.6479487540452,Remote
+hot_springs,Hot Springs,Arkansas,1921,555000,2246.005314432,,34.51,-93.05,0,,,free,0,0,,,No entrance fee,AR,Arkansas,South,282.9064205862336,Remote
+indiana_dunes,Indiana Dunes,Indiana,2019,218200,883.02407136768,rescaled x100 (source mixed acres/hundreds of acres),41.65,-87.05,0,,,paid,25,15,45,0,,IN,Indiana,Midwest,54.480034949436074,Urban-adjacent
+isle_royale,Isle Royale,Michigan,1940,527000,2132.6933346048,,48.1,-88.55,0,,,paid,,7,60,0,"$7 per person per day, Apr 16-Oct 31",MI,Michigan,Midwest,500.5086000438363,Remote
+joshua_tree,Joshua Tree,California,1994,795156,3217.8821654098947,,33.79,-115.9,0,,,paid,30,15,55,0,,CA,California,West,166.978078737672,Remote
+katmai,Katmai,Alaska,1918,4093077,16564.094944827724,,58.5,-155,0,,,free,0,0,,,No entrance fee,AK,Alaska,West,2461.90668938994,Remote
+kenai_fjords,Kenai Fjords,Alaska,1980,669984,2711.329053305242,,59.92,-149.65,0,,,free,0,0,,,No entrance fee,AK,Alaska,West,2230.86922615309,Remote
+kings_canyon,Kings Canyon,California,1940,461901,1869.2470283629825,,36.89,-118.56,0,,,paid,35,20,70,100,One fee covers Sequoia and Kings Canyon,CA,California,West,110.75664135010733,Remote
+kobuk_valley,Kobuk Valley,Alaska,1980,1750716,7084.896288398439,,67.55,-159.28,0,,,not published,,,,,Fee page under construction on Oct 27,AK,Alaska,West,3039.4170535547178,Remote
+lake_clark,Lake Clark,Alaska,1980,4030015,16308.892085118336,,60.97,-153.42,0,,,free,0,0,,,No entrance fee,AK,Alaska,West,2467.2882887708024,Remote
+lassen_volcanic,Lassen Volcanic,California,1916,106452,430.79595987732483,,40.49,-121.51,0,,,paid,30,15,55,0,$10 vehicle and $10 per person Dec 1-Apr 15,CA,California,West,212.38923340450256,Remote
+mammoth_cave,Mammoth Cave,Kentucky,1941,5288,21.3997767616512,,37.19,-86.1,1,Mammoth Cave National Park,1981,free,0,0,,,Cave tours and camping cost extra,KY,Kentucky,South,121.60092891940508,Remote
+mesa_verde,Mesa Verde,Colorado,1906,52000,210.4365339648,,37.18,-108.49,1,Mesa Verde National Park,1978,paid,30,15,55,0,Vehicle $20 from Oct 23 to Apr 30,CO,Colorado,West,286.05171650958187,Remote
+mount_rainier,Mount Rainier,Washington,1899,23638,95.6595921126912,,46.88,-121.73,0,,,paid,30,15,55,0,,WA,Washington,West,92.95242397816416,Urban-adjacent
+new_river_gorge,New River Gorge,West Virginia,2020,70000,283.279949568,,37.87,-81.03,0,,,free,0,0,,,No entrance fee,WV,West Virginia,South,287.67006270863226,Remote
+north_cascades,North Cascades,Washington,1968,505000,2043.6624933120002,,48.7,-121.2,0,,,free,0,0,,,Camping fees apply,WA,Washington,West,147.3610904505269,Remote
+olympic,Olympic,Washington,1938,9227,37.3403442094848,,47.97,-123.5,1,Olympic National Park,1981,paid,30,15,55,0,,WA,Washington,West,96.13545411727439,Urban-adjacent
+petrified_forest,Petrified Forest,Arizona,1962,146900,594.48320845056,rescaled x100 (source mixed acres/hundreds of acres),35.07,-109.78,0,,,paid,25,15,45,0,,AZ,Arizona,West,277.0039693424594,Remote
+pinnacles,Pinnacles,California,2013,26000,105.2182669824,,36.49,-121.18,0,,,paid,30,15,55,0,,CA,California,West,113.65435538692309,Remote
+redwood,Redwood,California,1968,131938,533.9341426586112,,41.3,-124,1,Redwood National and State Parks,1980,free,0,0,,,Some state-park day-use areas charge,CA,California,West,370.45676649672185,Remote
+rocky_mountain,Rocky Mountain,Colorado,1915,265807,1075.6827650688767,,40.34,-105.68,0,,,paid,35,20,70,100,7-day prices,CO,Colorado,West,88.88991077557044,Urban-adjacent
+saguaro,Saguaro,Arizona,1994,91327,369.5872564885248,,32.25,-110.5,0,,,paid,25,15,45,0,,AZ,Arizona,West,44.332049522852905,Urban-adjacent
+sequoia,Sequoia,California,1890,328315,1328.643666320256,,36.49,-118.57,0,,,paid,35,20,70,100,One fee covers Sequoia and Kings Canyon,CA,California,West,112.37882527858432,Remote
+shenandoah,Shenandoah,Virginia,1935,199200,806.13379934208,rescaled x100 (source mixed acres/hundreds of acres),38.53,-78.35,0,,,paid,30,15,55,0,,VA,Virginia,South,121.24908838489598,Remote
+theodore_roosevelt,Theodore Roosevelt,North Dakota,1978,70000,283.279949568,,46.97,-103.45,0,,,paid,30,15,55,0,,ND,North Dakota,Midwest,813.4773207459515,Remote
+virgin_islands,Virgin Islands,US Virgin Islands,1956,7259,29.376130770201602,,18.34,-64.74,0,,,free,0,0,,,Trunk Bay amenity fee $5 per person,VI,Virgin Islands,Territory,1791.2814865140372,Remote
+voyageurs,Voyageurs,Minnesota,1975,218055,882.437277186432,,48.5,-92.88,0,,,free,0,0,,,Boat tours and permits cost extra,MN,Minnesota,Midwest,392.5312420925551,Remote
+white_sands,White Sands,New Mexico,2019,145800,590.0316663859201,rescaled x100 (source mixed acres/hundreds of acres),32.78,-106.17,0,,,paid,25,15,45,0,,NM,New Mexico,West,117.34124066460578,Remote
+wind_cave,Wind Cave,South Dakota,1903,10522,42.5810232764928,,43.57,-103.48,0,,,free,0,0,,,Cave tours cost extra,SD,South Dakota,Midwest,443.94678135298795,Remote
+wrangell_st_elias,Wrangell-St. Elias,Alaska,1980,13175799,53320.566803401496,,61,-142,1,Kluane / Wrangell-St. Elias / Glacier Bay / Tatshenshini-Alsek,1979,free,0,0,,,No park annual pass sold,AK,Alaska,West,1945.3411898193556,Remote
+yellowstone,Yellowstone,Wyoming,1872,310000,1254.525490944,,44.6,-110.5,1,Yellowstone National Park,1978,paid,35,20,70,100,,WY,Wyoming,West,441.82862376470746,Remote
+yosemite,Yosemite,California,1890,747946,3026.8300737083905,,37.83,-119.5,1,Yosemite National Park,1984,paid,35,20,70,100,,CA,California,West,123.88798709011523,Remote
+zion,Zion,Utah,1919,146600,593.26915152384,rescaled x100 (source mixed acres/hundreds of acres),37.3,-113.05,0,,,paid,35,20,70,100,,UT,Utah,West,224.6576725860798,Remote

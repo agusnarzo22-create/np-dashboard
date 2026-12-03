@@ -1,0 +1,6 @@
+id,effect_value,basis
+temp,4.392821172376005,+1 °C at mean 9.26 °C: b1 + 2*b2*T = 0.11193 + 2*(-0.003721)*9.26 = 0.04299
+gas,-2.386892557072273,+1 USD/gallon: exp(-0.0242) - 1
+unemployment,-5.262010971726127,+1 percentage point: exp(-0.0541) - 1
+free,10.75234715960911,fee-free vs normal month: exp(0.1021) - 1
+sentiment,0.11454225627007819,+1 index point: exp(0.00114) - 1

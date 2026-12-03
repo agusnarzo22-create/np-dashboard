@@ -1,0 +1,2 @@
+model,dependent,n_obs,n_parks,n_months,n_terms,r2_within,r2_without_climate,r2_without_economy,f_statistic,se_method,estimator,sample,excluded
+Model 2,"log(real visitor spending, 2024 USD)",554,63,,1,0.8454402254759934,,,2636.534570100144,"cluster-robust by park (Arellano, HC1)",two-way within estimator (park and year fixed effects),2016-2024,2015 (no CPI base) and park-years without spending data

@@ -1,0 +1,22 @@
+# R / Shiny
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# file Office sementara
+~$*
+
+# dokumen akademik: laporan & skrip presentasi dikirim terpisah, bukan bagian kode
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+
+# metadata deployment (berisi appId akun shinyapps.io, bukan kredensial)
+rsconnect/
+
+# metadata tooling lokal
+.workbuddy-ai/

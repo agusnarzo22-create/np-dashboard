@@ -1,0 +1,46 @@
+
+========================================================================
+MODEL 1 -- determinants of monthly visits (park fixed effects)
+========================================================================
+  full panel rows: 7560 | pandemic months excluded: 1386 rows (22 months x 63 parks)
+  estimation sample: 6174 rows | parks: 63 | months: 98
+  within R2: full 0.4824 | without climate 0.3426 | without economy 0.4818 | without access 0.4822
+  wrote model1_coef.csv            20 rows
+  wrote model1_contrib.csv          3 rows
+  wrote model1_tests.csv            4 rows
+  wrote model1_vif.csv              9 rows
+  wrote model1_fit.csv              1 rows
+  wrote model1_sensitivity.csv      2 rows
+  full sample would give a POSITIVE covid coefficient (+0.483): collinearity with the unemployment spike, so it is not used.
+  wrote model1_worked.csv           5 rows
+
+  key coefficients (clustered SE):
+    temp_c                  +0.1119  se  0.0207  p  0.000 ***
+    precip_mm               -0.0010  se  0.0006  p  0.104 
+    gas_usd_gal             -0.0242  se  0.0500  p  0.629 
+    unemployment_pct        -0.0541  se  0.0467  p  0.247 
+    sentiment_index         +0.0011  se  0.0019  p  0.546 
+    log_real_disp_income    -0.0919  se  0.4863  p  0.850 
+    free_dummy              +0.1021  se  0.0529  p  0.054 *
+    fire_days               +0.0098  se  0.0077  p  0.203 
+
+  contribution to within R2:
+    Climate  partial R2 = 0.1397 (99.5%)
+    Economy  partial R2 = 0.0005 (0.4%)
+    Access   partial R2 = 0.0002 (0.1%)
+  VIF > 10: (none)
+
+========================================================================
+MODEL 2 -- economic value of visits (park and year fixed effects)
+========================================================================
+  rows: 554 | parks: 63 | years: 2016-2024
+  wrote model2_coef.csv             1 rows
+  wrote model2_fit.csv              1 rows
+  wrote model2_worked.csv           3 rows
+  elasticity = 0.9737 (se 0.0180, p = 2.86e-207)
+  within R2 = 0.8454 | N = 554 | parks = 63
+
+========================================================================
+EQUATION TEXT (rendered verbatim in the dashboard)
+========================================================================
+  wrote model_equations.csv         3 rows

@@ -1,0 +1,2 @@
+term,group,label_en,label_id,estimate,std_error,t_value,p_value,std_error_time,p_value_time,ci_low,ci_high,sig,is_month_dummy
+log_visits,Economic value,Log recreation visits (elasticity),Log kunjungan rekreasi (elastisitas),0.973721218837576,0.017959109154177744,54.218792840905685,2.8558371995692073e-207,0.013783668429872421,1.9618427808488555e-256,0.9385213648953876,1.0089210727797644,***,FALSE

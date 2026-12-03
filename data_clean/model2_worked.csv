@@ -1,0 +1,4 @@
+id,effect_value,basis
+elasticity,0.973721218837576,elasticity = 0.9737: a 1% increase in visits raises real spending by 0.97%
+ten_pct,9.724834848691488,+10% visits: (1.10^0.9737 - 1) = 9.72%
+dollar,17026925.587368924,"at mean real spending 175,087,041 USD -> 17,026,926 USD per park-year"

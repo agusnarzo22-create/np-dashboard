@@ -1,0 +1,10 @@
+term,vif,label_en,label_id,flag
+temp_c,1.9685764241732353,Mean temperature (°C),Suhu rata-rata (°C),FALSE
+temp_sq,1.8154728846902042,Temperature squared,Suhu kuadrat,FALSE
+precip_mm,1.019522607608729,Precipitation (mm),Curah hujan (mm),FALSE
+gas_usd_gal,5.990544689587214,Gasoline price (USD/gal),Harga bensin (USD/gal),FALSE
+unemployment_pct,2.8396669694965966,Unemployment rate (%),Tingkat pengangguran (%),FALSE
+sentiment_index,6.5095644318138275,Consumer sentiment index,Indeks kepercayaan konsumen,FALSE
+log_real_disp_income,3.3368092485900043,Log real disposable income,Log pendapatan disposabel riil,FALSE
+free_dummy,1.01017248686199,Fee-free month (0/1),Bulan bebas biaya (0/1),FALSE
+fire_days,1.01962652140915,Wildfire days within 25 km,Hari kebakaran radius 25 km,FALSE

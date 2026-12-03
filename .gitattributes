@@ -1,0 +1,9 @@
+# Simpan LF di repo, checkout sesuai OS
+* text=auto eol=lf
+
+# Biner: jangan diubah
+*.docx binary
+*.xlsx binary
+*.jpeg binary
+*.jpg binary
+*.png binary

@@ -1,0 +1,91 @@
+
+========================================================================
+1. MONTHLY RECREATION VISITS (NPS IRMA)
+========================================================================
+  raw rows: 7560
+  duplicate park-year-month keys: 0
+  parks: 63 | distinct months: 120 | rows: 7560
+  zero-visit park-months kept (log1p used in models): 178
+
+========================================================================
+2. NATIONAL MONTHLY ECONOMIC INDICATORS (FRED / EIA)
+========================================================================
+  raw rows: 120 | expected 120 (12 months x 10 years)
+  rows with missing cells: 2025-10
+  imputed -> unemployment: 1 month(s); CPI: 1 month(s)
+
+========================================================================
+3. PARK x MONTH WEATHER (Open-Meteo / NASA POWER export)
+========================================================================
+  rows: 7560 | parks: 63
+  missing temp: 0 | missing precip: 0
+  parks with inconsistent coordinates: 0
+
+========================================================================
+4. PARK x MONTH WILDFIRE ACTIVITY (NASA FIRMS, 25 km radius)
+========================================================================
+  rows: 7560 | parks: 63
+  park-months with >=1 fire point: 1808 (23.9%)
+
+========================================================================
+5. ENTRANCE-FEE-FREE DAYS (compiled manually from NPS)
+========================================================================
+  free-entrance dates compiled: 68
+  park-months flagged free: 52 of 120
+  NOTE: this table is compiled by hand and must be verified against nps.gov.
+
+========================================================================
+6. ANNUAL VISITOR SPENDING AND JOBS (NPS Visitor Spending Effects)
+========================================================================
+  raw rows: 3864 | distinct units: 444
+  units matched to the 63 national parks: 63
+  years covered: 2015-2024
+  NOTE: 2025 spending effects not yet published; series ends 2024.
+
+========================================================================
+7. STATE MENTAL HEALTH (CDC BRFSS) -- numeric repair
+========================================================================
+  rows: 477 | years: 2016-2024 | states: 54
+  repaired avg_bad_mental_days: min 2.77  median 4.42  max 6.57
+  repaired pct_frequent_distress: min 7.95  median 13.99  max 22.04
+  values that could not be repaired: 0 (days), 0 (percent)
+
+========================================================================
+8. PARK MASTER TABLE
+========================================================================
+  parks with missing area/coordinate/state: 0
+  park_type split: Remote=54 | Urban-adjacent=9
+  UNESCO parks: 14
+  AREA RESCALED from source: Capitol Reef=241,900, Indiana Dunes=218,200, Petrified Forest=146,900, Shenandoah=199,200, White Sands=145,800, Zion=146,600
+  -> verify these against nps.gov before publication; Indiana Dunes
+     and Petrified Forest still look doubtful after rescaling.
+
+========================================================================
+9. BUILD THE MONTHLY PANEL FOR MODEL 1
+========================================================================
+  panel rows: 7560
+  missing after merge -> temp: 0 | precip: 0 | gas: 0
+  share of rows complete for Model 1: 100.0%
+
+========================================================================
+10. PARK-LEVEL SUMMARY (charts, park finder, business ideas)
+========================================================================
+  park_summary rows: 63
+  parks missing spending data: 0
+
+========================================================================
+WRITING OUTPUTS
+========================================================================
+  wrote parks.csv                   63 rows x 23 cols
+  wrote park_month.csv            7560 rows x  5 cols
+  wrote macro_month.csv            120 rows x 11 cols
+  wrote weather_month.csv         7560 rows x  8 cols
+  wrote fire_month.csv            7560 rows x  7 cols
+  wrote free_days_month.csv        120 rows x  5 cols
+  wrote nps_free_days.csv           68 rows x  5 cols
+  wrote spending_year.csv          615 rows x 20 cols
+  wrote mental_health_year.csv     477 rows x  5 cols
+  wrote panel_month.csv           7560 rows x 30 cols
+  wrote park_summary.csv            63 rows x 45 cols
+
+Done. Tables written to D:\Opencode\projects\NPDashboard/data_clean

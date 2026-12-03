@@ -1,0 +1,5 @@
+test,statistic,df,p_value,verdict
+F test for individual effects (pooled vs fixed effects),282.5239136737752,62 / 6091,0,fixed effects preferred
+Breusch-Pagan LM test for random effects,148113.19358778864,1,0,panel effects present
+Hausman test (fixed vs random effects),1144.2654469117167,20,6.1730115566588295e-230,fixed effects preferred
+Wooldridge test for serial correlation,276.96407418452003,1,7.417827064059751e-61,serial correlation present; clustered SE used

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinPilot — Dashboard UI/UX Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg-app: #F4F4F2;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3F4F3;
+  --border: #E8E9E7;
+  --primary: #0B5B47;
+  --primary-soft: #8DBB9B;
+  --primary-tint: #E6F1EB;
+  --neutral-chart: #B4B6B5;
+  --text-primary: #111312;
+  --text-secondary: #6B6F6D;
+  --positive: #1F8A5B;
+  --positive-bg: #E3F3EA;
+  --negative: #D6453D;
+  --tooltip-bg: #0B5B47;
+
+  --radius-card: 16px;
+  --radius-shell: 28px;
+  --radius-chip: 8px;
+  --radius-badge: 6px;
+  --radius-search: 10px;
+  --font-serif: "Instrument Serif", "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background:
+    radial-gradient(900px 500px at 8% 0%, #E7F1EA 0%, transparent 65%),
+    radial-gradient(760px 520px at 98% 100%, #EDEFE9 0%, transparent 62%),
+    var(--bg-app);
+  min-height: 100vh;
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* shell */
+.shell {
+  width: min(1440px, 100%);
+  min-height: 900px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-shell);
+  box-shadow: 0 24px 70px rgba(24, 45, 35, .10), 0 1px 2px rgba(0,0,0,.04);
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  overflow: hidden;
+}
+
+/* sidebar */
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 26px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+}
+.logo {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--primary);
+  padding: 0 12px 22px;
+  letter-spacing: .2px;
+}
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.nav-bottom { margin-top: auto; border-top: 1px solid var(--border); padding-top: 12px; }
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  height: 36px; padding: 0 12px;
+  border-radius: 10px; border: 0;
+  background: transparent; color: var(--text-secondary);
+  font: 500 13px var(--font-sans); text-align: left;
+  cursor: pointer; transition: background 150ms ease, color 150ms ease;
+  width: 100%;
+}
+.nav-item svg { width: 16px; height: 16px; flex: 0 0 16px; stroke: currentColor; }
+.nav-item:hover { background: var(--bg-muted); color: var(--text-primary); }
+.nav-item.active { background: var(--primary); color: #fff; }
+
+/* header */
+.header {
+  height: 86px; padding: 0 30px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.page-title { font-family: var(--font-serif); font-weight: 500; font-size: 28px; margin: 0; }
+.header-right { display: flex; align-items: center; gap: 14px; }
+.search {
+  height: 36px; width: 240px; border-radius: var(--radius-search);
+  background: var(--bg-muted); border: 1px solid transparent;
+  display: flex; align-items: center; gap: 9px; padding: 0 12px;
+}
+.search:focus-within { border-color: var(--primary); }
+.search svg { width: 15px; height: 15px; stroke: var(--text-secondary); }
+.search input { border: 0; background: transparent; outline: 0; font: 12px var(--font-sans); width: 100%; color: var(--text-primary); }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: var(--radius-chip);
+  border: 1px solid var(--border); background: #fff; cursor: pointer;
+  display: grid; place-items: center; color: var(--text-primary);
+}
+.icon-btn svg { width: 16px; height: 16px; stroke: currentColor; }
+.profile { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-soft), var(--primary));
+  display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700;
+}
+
+/* content */
+.content { padding: 22px 26px 30px; }
+.card {
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  padding: 20px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  animation: rise 600ms ease-out both;
+}
+.card:hover { border-color: #D8DDDA; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card-title { font-size: 14px; font-weight: 600; margin: 0 0 14px; }
+.muted { color: var(--text-secondary); }
+
+/* overview */
+.overview { padding: 20px 24px; margin-bottom: 16px; position: relative; }
+.overview-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.overview-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--bg-muted); border: 0; border-radius: var(--radius-chip);
+  padding: 6px 11px; font: 500 11px var(--font-sans); color: var(--text-secondary);
+  cursor: pointer;
+}
+.chip svg { width: 12px; height: 12px; stroke: currentColor; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }
+.kpi-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+.kpi-value { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -.5px; }
+.kpi-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.badge-up {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--positive-bg); color: var(--positive);
+  border-radius: var(--radius-badge); padding: 2px 6px; font-size: 10px; font-weight: 600;
+}
+.kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 7px; }
+
+/* main grid */
+.grid { display: grid; grid-template-columns: 55% 25% 20%; gap: 16px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+
+/* cashflow */
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.balance-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.balance-value { font-size: 28px; font-weight: 700; margin-top: 3px; }
+.legend { display: flex; gap: 14px; font-size: 11px; color: var(--text-secondary); }
+.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.chart-wrap { position: relative; margin-top: 8px; }
+.chart-wrap svg { width: 100%; height: auto; display: block; }
+.gridline { stroke: var(--border); stroke-dasharray: 3 5; stroke-width: 1; }
+.axis-label { font: 10px var(--font-sans); fill: var(--text-secondary); }
+.line-income { fill: none; stroke: var(--primary); stroke-width: 2.4; stroke-linecap: round; }
+.line-expense { fill: none; stroke: var(--primary-soft); stroke-width: 2.4; stroke-linecap: round; }
+.dot { cursor: pointer; }
+.guide { stroke: var(--primary); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0; }
+.tooltip {
+  position: absolute; pointer-events: none; opacity: 0;
+  background: var(--tooltip-bg); color: #fff;
+  border-radius: var(--radius-chip); padding: 8px 11px;
+  font-size: 10.5px; line-height: 1.5; white-space: nowrap;
+  transform: translate(-50%, -105%); transition: opacity 120ms ease;
+  box-shadow: 0 6px 18px rgba(11,91,71,.25);
+}
+.tooltip b { font-size: 12px; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: .4px; color: var(--text-secondary); text-align: left; padding: 0 8px 9px 0; font-weight: 600; }
+td { font-size: 11px; padding: 10px 8px 10px 0; border-top: 1px solid var(--border); }
+td.amount-pos { color: var(--positive); font-weight: 600; }
+td.amount-neg { color: var(--negative); font-weight: 600; }
+.status { background: var(--positive-bg); color: var(--positive); border-radius: var(--radius-badge); padding: 3px 7px; font-size: 10px; font-weight: 600; }
+
+/* donut */
+.donut-wrap { display: grid; place-items: center; margin: 4px 0 10px; }
+.donut-center { font-size: 20px; font-weight: 700; }
+.legend-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.legend-list li { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0; border-top: 1px solid var(--border); }
+.legend-list span:first-child { color: var(--text-secondary); }
+.dotcolor { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 7px; }
+
+/* budget */
+.budget-number { font-size: 22px; font-weight: 700; }
+.budget-chip { background: var(--bg-muted); border-radius: var(--radius-chip); padding: 3px 8px; font-size: 10px; color: var(--text-secondary); }
+.track { height: 6px; border-radius: 99px; background: var(--bg-muted); overflow: hidden; margin: 12px 0 8px; }
+.fill { height: 100%; width: 0; border-radius: 99px; background: var(--primary); transition: width 900ms ease-out 150ms; }
+
+/* score */
+.score-value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+.score-value span { color: var(--positive); font-size: 15px; }
+
+/* activities */
+.activity { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); }
+.activity-icon { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px; background: var(--bg-muted); display: grid; place-items: center; }
+.activity-icon svg { width: 14px; height: 14px; stroke: var(--primary); }
+.activity-time { font-size: 10px; color: var(--text-secondary); }
+.activity-title { font-size: 12px; margin-top: 2px; }
+.group-label { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-secondary); margin: 12px 0 2px; }
+
+/* focus + responsive */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 1024px) {
+  .shell { grid-template-columns: 64px 1fr; }
+  .logo { font-size: 0; padding: 0 0 22px; text-align: center; }
+  .logo::after { content: "F"; font-size: 18px; font-style: italic; }
+  .nav-item span { display: none; }
+  .nav-item { justify-content: center; padding: 0; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  body { padding: 10px; }
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; overflow-x: auto; padding: 10px; gap: 6px; }
+  .logo { display: none; }
+  .nav { flex-direction: row; }
+  .nav-bottom { margin: 0; border: 0; padding: 0; }
+  .header { height: auto; padding: 16px; flex-wrap: wrap; gap: 12px; }
+  .search { width: 100%; }
+  .kpis, .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-credit" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></symbol>
+  <symbol id="i-piggy" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 12a7 7 0 0 1 14 0v3l2 2v3h-3l-1 2h-3l-1-2H9l-1 2H5l-1-2V15l-1-2z"/><circle cx="15" cy="11" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M4 5h16l1 8v6H3v-6z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 18h6M10 21h4"/><path d="M8 14a6 6 0 1 1 8 0l-1 3H9z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h13v14H4zM17 9h3v8a2 2 0 0 1-3 1.7"/><path d="M7 9h7M7 13h7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="m5 15 7-7 7 7"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="logo">FinPilot</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active"><svg><use href="#i-grid"/></svg><span>Dashboard</span></button>
+      <button class="nav-item"><svg><use href="#i-card"/></svg><span>Payments</span></button>
+      <button class="nav-item"><svg><use href="#i-arrows"/></svg><span>Transactions</span></button>
+      <button class="nav-item"><svg><use href="#i-invoice"/></svg><span>Invoices</span></button>
+      <button class="nav-item"><svg><use href="#i-credit"/></svg><span>Cards</span></button>
+      <button class="nav-item"><svg><use href="#i-piggy"/></svg><span>Saving Plans</span></button>
+      <button class="nav-item"><svg><use href="#i-chart"/></svg><span>Investments</span></button>
+      <button class="nav-item"><svg><use href="#i-inbox"/></svg><span>Inbox</span></button>
+      <button class="nav-item"><svg><use href="#i-tag"/></svg><span>Promos</span></button>
+      <button class="nav-item"><svg><use href="#i-bulb"/></svg><span>Insights</span></button>
+    </nav>
+    <nav class="nav nav-bottom" aria-label="Secondary navigation">
+      <button class="nav-item"><svg><use href="#i-news"/></svg><span>Product News</span></button>
+      <button class="nav-item"><svg><use href="#i-help"/></svg><span>Help</span></button>
+      <button class="nav-item"><svg><use href="#i-settings"/></svg><span>Settings</span></button>
+    </nav>
+  </aside>
+
+  <div>
+    <header class="header">
+      <h1 class="page-title">Dashboard</h1>
+      <div class="header-right">
+        <label class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search" aria-label="Search" />
+        </label>
+        <button class="icon-btn" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
+        <div class="profile"><div class="avatar">JB</div><span>Jordan Blake</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card overview" aria-label="Overview">
+        <div class="overview-head">
+          <h2>Overview</h2>
+          <button class="chip" id="periodChip" aria-label="Change period">This week <svg><use href="#i-down"/></svg></button>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <div class="grid">
+        <div class="col">
+          <section class="card">
+            <div class="chart-head">
+              <div>
+                <h3 class="card-title" style="margin-bottom:4px">Cashflow</h3>
+                <div class="balance-label">Total Balance</div>
+                <div class="balance-value">$15,000</div>
+              </div>
+              <div style="text-align:right">
+                <div class="legend" style="margin-bottom:12px">
+                  <span><i style="background:var(--primary)"></i>Income</span>
+                  <span><i style="background:var(--primary-soft)"></i>Expense</span>
+                </div>
+                <button class="chip">This week <svg><use href="#i-down"/></svg></button>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chartWrap">
+              <svg viewBox="0 0 620 230" role="img" aria-label="Income and expense area chart">
+                <defs>
+                  <linearGradient id="gradIncome" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0B5B47" stop-opacity=".22"/>
+                    <stop offset="100%" stop-color="#0B5B47" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="gradExpense" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8DBB9B" stop-opacity=".25"/>
+                    <stop offset="100%" stop-color="#8DBB9B" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g id="gridlines"></g>
+                <path id="areaIncome" fill="url(#gradIncome)"></path>
+                <path id="areaExpense" fill="url(#gradExpense)"></path>
+                <path id="lineExpense" class="line-expense"></path>
+                <path id="lineIncome" class="line-income"></path>
+                <line id="guide" class="guide" y1="14" y2="196"></line>
+                <g id="points"></g>
+                <g id="xlabels"></g>
+              </svg>
+              <div class="tooltip" id="tooltip"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <h3 class="card-title" style="margin:0">Recent Transactions</h3>
+              <button class="chip">Today <svg><use href="#i-down"/></svg></button>
+            </div>
+            <table>
+              <thead><tr><th>Transaction Name</th><th>Account</th><th>Date &amp; Time</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Apple Store</td><td>Checking •• 4231</td><td>Sep 1, 10:24 AM</td><td class="amount-neg">−$120.00</td><td><span class="status">Completed</span></td></tr>
+                <tr><td>Salary — Acme Inc.</td><td>Checking •• 4231</td><td>Sep 1, 08:02 AM</td><td class="amount-pos">+$3,400.00</td><td><span class="status">Completed</span></td></tr>
+                <tr><td>Green Grocer</td><td>Credit •• 8820</td><td>Aug 31, 06:41 PM</td><td class="amount-neg">−$64.20</td><td><span class="status">Completed</span></td></tr>
+                <tr><td>Coffee Daily</td><td>Credit •• 8820</td><td>Aug 31, 09:15 AM</td><td class="amount-neg">−$8.50</td><td><span class="status">Completed</span></td></tr>
+                <tr><td>Transfer from Savings</td><td>Savings •• 1092</td><td>Aug 30, 04:30 PM</td><td class="amount-pos">+$250.00</td><td><span class="status">Completed</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h3 class="card-title">Expense Breakdown</h3>
+            <div class="donut-wrap">
+              <svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Expense breakdown donut">
+                <g transform="rotate(-90 85 85)">
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="var(--primary)" stroke-width="22" stroke-dasharray="198 377"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="var(--primary-soft)" stroke-width="22" stroke-dasharray="139 377" stroke-dashoffset="-198"></circle>
+                  <circle cx="85" cy="85" r="60" fill="none" stroke="var(--neutral-chart)" stroke-width="22" stroke-dasharray="40 377" stroke-dashoffset="-337"></circle>
+                </g>
+                <text x="85" y="82" text-anchor="middle" class="donut-center">$1,900</text>
+                <text x="85" y="99" text-anchor="middle" class="axis-label">Total Expense</text>
+              </svg>
+            </div>
+            <ul class="legend-list">
+              <li><span><i class="dotcolor" style="background:var(--primary)"></i>Food &amp; Dining</span><b>$1,000</b></li>
+              <li><span><i class="dotcolor" style="background:var(--primary-soft)"></i>Investment</span><b>$700</b></li>
+              <li><span><i class="dotcolor" style="background:var(--neutral-chart)"></i>Utilities</span><b>$200</b></li>
+            </ul>
+            <div style="margin-top:12px"><span class="badge-up"><svg style="width:11px;height:11px;stroke:currentColor;fill:none"><use href="#i-up"/></svg>1.5%</span> <span class="muted" style="font-size:11px">vs last week</span></div>
+          </section>
+
+          <section class="card">
+            <h3 class="card-title">Monthly Budget</h3>
+            <div style="display:flex;align-items:baseline;gap:9px">
+              <span class="budget-number">$3,300</span><span class="budget-chip">68% used</span>
+            </div>
+            <div class="muted" style="font-size:11px;margin-top:4px">of $5,000 monthly limit</div>
+            <div class="track"><div class="fill" id="budgetFill"></div></div>
+            <div class="muted" style="font-size:11px">$1,700 left · resets in 12 days</div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 class="card-title" style="margin:0">Finance Score</h3>
+              <button class="icon-btn" aria-label="More options" style="width:26px;height:26px;border:0;background:var(--bg-muted)">•••</button>
+            </div>
+            <div class="muted" style="font-size:11px;margin-top:14px">Finance Quality</div>
+            <div class="score-value"><span>Excellent</span> 98%</div>
+            <div class="muted" style="font-size:11px;margin-top:8px">Top 4% of users this month</div>
+          </section>
+
+          <section class="card">
+            <h3 class="card-title">Recent Activities</h3>
+            <div class="group-label">Today</div>
+            <div class="activity"><div class="activity-icon"><svg><use href="#i-bell"/></svg></div><div><div class="activity-time">09:41 AM</div><div class="activity-title">Reviewed alerts for low balance</div></div></div>
+            <div class="activity"><div class="activity-icon"><svg><use href="#i-credit"/></svg></div><div><div class="activity-time">08:12 AM</div><div class="activity-title">Checked account balance</div></div></div>
+            <div class="group-label">Yesterday</div>
+            <div class="activity"><div class="activity-icon"><svg><use href="#i-grid"/></svg></div><div><div class="activity-time">04:28 PM</div><div class="activity-title">Logged in from mobile device</div></div></div>
+            <div class="activity"><div class="activity-icon"><svg><use href="#i-invoice"/></svg></div><div><div class="activity-time">11:03 AM</div><div class="activity-title">Scheduled a recurring utility payment</div></div></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const WEEK = {
+  label: "This week",
+  kpis: [
+    { label: "Income", value: "$8,500", delta: "+1.5%", sub: "+$120 than last week" },
+    { label: "Savings", value: "$2,000", delta: "+10%", sub: "+$180 than last week" },
+    { label: "Expense", value: "$4,900", delta: "+9.5%", sub: "+$420 than last week" },
+    { label: "Investment", value: "$1,600", delta: "+11%", sub: "+$160 than last week" }
+  ],
+  income: [1200, 1800, 1400, 2000, 1600, 1900, 1700],
+  expense: [800, 1100, 900, 1300, 1000, 1200, 950]
+};
+const TODAY = {
+  label: "Today",
+  kpis: [
+    { label: "Income", value: "$3,400", delta: "+2.1%", sub: "+$70 than yesterday" },
+    { label: "Savings", value: "$600", delta: "+4.0%", sub: "+$40 than yesterday" },
+    { label: "Expense", value: "$1,240", delta: "−3.2%", sub: "−$38 than yesterday" },
+    { label: "Investment", value: "$300", delta: "+1.8%", sub: "+$12 than yesterday" }
+  ],
+  income: [600, 900, 1200, 1000, 1400, 1100, 1300],
+  expense: [400, 520, 610, 480, 700, 560, 640]
+};
+let period = "week";
+const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const fullDays = ["Sunday, 31 August, 2025", "Monday, 1 September, 2025", "Tuesday, 2 September, 2025", "Wednesday, 3 September, 2025", "Thursday, 4 September, 2025", "Friday, 5 September, 2025", "Saturday, 6 September, 2025"];
+
+function renderKpis(d) {
+  document.getElementById("kpis").innerHTML = d.kpis.map(k => `
+    <div class="kpi">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-row"><div class="kpi-value">${k.value}</div>
+        <span class="badge-up"><svg style="width:11px;height:11px;stroke:currentColor;fill:none"><use href="#i-up"/></svg>${k.delta}</span>
+      </div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>`).join("");
+}
+
+function smoothPath(vals, x0, x1, yTop, yBottom) {
+  const max = 2000;
+  const pts = vals.map((v, i) => ({
+    x: x0 + (x1 - x0) * i / (vals.length - 1),
+    y: yBottom - (v / max) * (yBottom - yTop)
+  }));
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p = pts[i], n = pts[i + 1], mx = (p.x + n.x) / 2;
+    d += ` C ${mx} ${p.y}, ${mx} ${n.y}, ${n.x} ${n.y}`;
+  }
+  return { d, pts };
+}
+
+function renderChart(d) {
+  const x0 = 46, x1 = 596, top = 16, bottom = 196;
+  const gl = document.getElementById("gridlines");
+  gl.innerHTML = [0, 500, 1000, 1500, 2000].map(v => {
+    const y = bottom - (v / 2000) * (bottom - top);
+    return `<line class="gridline" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/>` +
+           `<text class="axis-label" x="6" y="${y + 3}">${v}</text>`;
+  }).join("");
+  const inc = smoothPath(d.income, x0, x1, top, bottom);
+  const exp = smoothPath(d.expense, x0, x1, top, bottom);
+  document.getElementById("lineIncome").setAttribute("d", inc.d);
+  document.getElementById("lineExpense").setAttribute("d", exp.d);
+  document.getElementById("areaIncome").setAttribute("d", inc.d + ` L ${x1} ${bottom} L ${x0} ${bottom} Z`);
+  document.getElementById("areaExpense").setAttribute("d", exp.d + ` L ${x1} ${bottom} L ${x0} ${bottom} Z`);
+  document.getElementById("xlabels").innerHTML = days.map((day, i) =>
+    `<text class="axis-label" x="${x0 + (x1 - x0) * i / 6}" y="218" text-anchor="middle">${day}</text>`).join("");
+  document.getElementById("points").innerHTML = inc.pts.map((p, i) =>
+    `<circle class="dot" cx="${p.x}" cy="${p.y}" r="4.5" fill="#fff" stroke="var(--primary)" stroke-width="2.2" data-i="${i}"></circle>`).join("");
+  document.querySelectorAll(".dot").forEach(dot => {
+    dot.addEventListener("mouseenter", e => {
+      const i = +e.target.dataset.i;
+      const wrap = document.getElementById("chartWrap"), tip = document.getElementById("tooltip"), guide = document.getElementById("guide");
+      const scale = wrap.clientWidth / 620;
+      guide.setAttribute("x1", inc.pts[i].x); guide.setAttribute("x2", inc.pts[i].x); guide.style.opacity = 1;
+      tip.innerHTML = `<b>Income / $${d.income[i].toLocaleString()}</b><br>${fullDays[i]}`;
+      tip.style.left = (inc.pts[i].x * scale) + "px";
+      tip.style.top = (inc.pts[i].y * scale) + "px";
+      tip.style.opacity = 1;
+    });
+    dot.addEventListener("mouseleave", () => {
+      document.getElementById("tooltip").style.opacity = 0;
+      document.getElementById("guide").style.opacity = 0;
+    });
+  });
+}
+
+function renderAll() {
+  const d = period === "week" ? WEEK : TODAY;
+  renderKpis(d);
+  renderChart(d);
+  document.getElementById("periodChip").childNodes[0].textContent = d.label + " ";
+  document.querySelector(".chart-head .chip").childNodes[0].textContent = d.label + " ";
+}
+
+document.getElementById("periodChip").addEventListener("click", () => {
+  period = period === "week" ? "today" : "week";
+  renderAll();
+});
+document.querySelector(".chart-head .chip").addEventListener("click", () => {
+  period = period === "week" ? "today" : "week";
+  renderAll();
+});
+document.getElementById("globalSearch").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll("tbody tr").forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? "" : "none";
+  });
+});
+window.addEventListener("load", () => {
+  renderAll();
+  requestAnimationFrame(() => { document.getElementById("budgetFill").style.width = "68%"; });
+});
+</script>
+</body>
+</html>

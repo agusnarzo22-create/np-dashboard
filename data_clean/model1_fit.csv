@@ -1,0 +1,2 @@
+model,dependent,n_obs,n_parks,n_months,n_terms,r2_within,r2_without_climate,r2_without_economy,f_statistic,se_method,estimator,sample,excluded
+Model 1,log(1 + monthly recreation visits),6174,63,98,20,0.48237545617906386,0.48184616526008206,0.34263147867577065,283.81081796259343,"cluster-robust by park (Arellano, HC1)",within estimator with park fixed effects,2016-01 to 2020-02 and 2022-01 to 2025-12,pandemic months 2020-03 to 2021-12

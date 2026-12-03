@@ -1,0 +1,4 @@
+model,equation
+Model 1,ln(Visits_it + 1) = β₀ + β₁Temp_it + β₂Temp²_it + β₃Precip_it + β₄Gas_t + β₅Unemp_t + β₆Sentiment_t + β₇ln(Income_t) + β₈Free_it + β₉Fire_it + Σγ_m Month_m + μ_i + ε_it
+Model 1 note,"i = park, t = month; μ_i = park fixed effect; SE clustered by park; pandemic months excluded"
+Model 2,ln(Spending_it) = α₀ + α₁ ln(Visits_it) + μ_i + λ_t + ε_it
