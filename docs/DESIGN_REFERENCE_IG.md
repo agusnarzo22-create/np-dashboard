@@ -49,3 +49,7 @@ Yang **tidak saya sarankan** sekarang: kartu kaca, aksen neon, dark mode, dan me
 Ini adalah konsep "berani" — dan itu tepat seperti yang Anda minta saat memilih "menambahkan satu elemen visual khas". Tetapi cara reel itu mencapai keberanian (menjadikan foto sebagai kanvas) berbeda dengan cara kita (menjadikan tipografi sebagai tanda tangan). Keduanya sah; pilih mana yang lebih cocok dengan konteks penilaian akademik.
 
 Belum ada kode yang diubah dari analisis ini. Konfirmasi dulu apakah pita hero foto ingin diterapkan — setelah itu saya ukur kontras judul di atas foto sebelum memutuskan warna teksnya.
+
+## 5. Tindak lanjut — 2026-12-04
+
+Setelah melihat hasil awal, pengguna meminta desain yang **lebih unik** dan menyerahkan keputusan visual kepada asisten. Rekomendasi konservatif di §3 diperbarui: yang diterapkan adalah **chrome hijau hutan gelap + pill aktif limau + pita foto taman ber-kredit di Overview + satu kartu gelap "Main finding"**. Kartu kaca, neon baru, dan dark mode penuh tetap tidak dipakai. Kontras sidebar gelap terukur 8,09–15,36:1; detail ada di `docs/DESIGN_AUDIT.md` §11.

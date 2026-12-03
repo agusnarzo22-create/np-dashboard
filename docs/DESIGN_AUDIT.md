@@ -72,7 +72,7 @@ Status setelah perapian aksesibilitas 2026-12-04: **30 pass · 6 warn · 0 fail 
 | # | Pemeriksaan | Status | Bukti & catatan |
 |---|---|---|---|
 | 1 | Keyboard & focus | **pass** | `:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px }` aktif di stylesheet. |
-| 2 | Kontras teks | **pass** | *Sesudah:* meta, menu head, filter title dan sidebar nonaktif memakai `#5F6661` = **5,90:1**. Sebelumnya `#979D98` = 2,77:1 dan `#7C827D` = 3,93:1. Lolos juga: primary 16,56; secondary 5,10; hijau 6,13; hijau-di-tint 5,44. |
+| 2 | Kontras teks | **pass** | *Sesudah:* meta/filter `#5F6661` = 5,90:1. Setelah desain berani, sidebar berubah jadi hijau hutan `#12210F`: teks nonaktif `#C3CEBF` = **10,32:1**, aktif `#112309` di atas pill limau `#87C65D` = **8,09:1**, teks kartu gelap `#D9E6D5` = **12,98:1**. Sebelumnya ada dua warna di bawah 4,5:1. |
 | 3 | Token status | **pass** | *Sesudah:* `--negative:#C13A32` = 5,36:1, aman dipakai untuk teks kecil. |
 | 4 | Target sentuh | **pass** | *Sesudah:* sidebar 44 px, toggle 44×44 px, select 44 px, reset 44 px; nol elemen di bawah 44 px pada pemeriksaan. |
 | 5 | Label input | **pass** | 43 input: 39 punya `<label for>`; 4 tanpa label adalah `<select>` selectize yang disembunyikan (`display:none`). |
@@ -161,6 +161,13 @@ Konsekuensi yang diterima: halaman tidak lagi mengikuti anjuran generik "body 16
 | Motion | `npFade` dinonaktifkan pada `prefers-reduced-motion: reduce` |
 | Ruang | padding konten 20/22→22/24; body kartu 18/20→20/22; judul halaman 18/20→22/22 |
 | Ponsel | KPI 4-tumpuk → **grid 2×2** (clearfix Bootstrap dinonaktifkan), H1 24 px, watermark ikon disembunyikan agar angka panjang tidak bertabrakan. Diuji 375 px: `scrollWidth = innerWidth`, tidak ada overflow. |
+
+Desain berani 2026-12-04 (diminta pengguna setelah melihat hasil sebelumnya dianggap terlalu polos, terinspirasi reel Silvea):
+- Sidebar berubah dari putih ke **hijau hutan `#12210F`**, dengan item aktif sebagai **pill limau `#87C65D`** dan teks gelap. Ini adaptasi dari pill neon di reel, tetap memakai aksen yang sudah ada di `Design.MD`.
+- Overview mendapat **pita foto taman ber-kredit** setinggi ~210 px; foto diambil dari `park_media.csv` dan mengikuti taman pertama pada filter. Judul serif putih di atas scrim hijau; kredit lisensi ditampilkan di pojok.
+- Kotak **Main finding** jadi kartu gelap dengan angka limau, bukan kartu kaca — memberi satu kontras kuat tanpa mengorbankan keterbacaan tabel/grafik.
+- Slider tahun pada sidebar gelap diberi label terpilih di atas trek agar tidak bertabrakan dengan label minimum/maksimum.
+- Tidak ada warna baru: hanya `#12210F`, `#87C65D`, dan `#112309` yang sudah satu keluarga dengan palet.
 
 Perapian 2026-12-04 (aksesibilitas + umpan balik):
 - `.content` kini `role="main"`; 55/55 judul kartu ber-`role="heading"`, `aria-level="2"`.

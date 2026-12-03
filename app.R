@@ -123,19 +123,19 @@ np_css <- HTML("
   .main-header { display: none !important; }
   /* brand card lives at the top of the sidebar, like the reference */
   .np-brand-card {
-    background: var(--bg-muted); border-radius: 10px; height: 42px;
+    background: rgba(255,255,255,.07); border-radius: 10px; height: 42px;
     margin: 10px 12px 8px; padding: 0 9px; display: flex; align-items: center;
   }
   .np-brand { display: flex; align-items: center; gap: 8px; width: 100%; }
   .np-brand-mark {
     width: 26px; height: 26px; flex: 0 0 26px; border-radius: 8px;
-    background: #2A3229; color: #fff; display: flex; align-items: center;
+    background: var(--primary-soft); color: #112309; display: flex; align-items: center;
     justify-content: center; font-family: var(--font-brand) !important;
     font-size: 10px; font-weight: 600; letter-spacing: -.3px;
   }
   .np-brand-text {
     font-family: var(--font-brand) !important; font-weight: 600; font-size: 12.5px;
-    color: #4A514A !important; white-space: nowrap; letter-spacing: -.25px;
+    color: #F2F6EF !important; white-space: nowrap; letter-spacing: -.25px;
   }
   .main-header .navbar {
     background-color: #fff !important; border-bottom: 1px solid var(--border); height: 50px;
@@ -154,6 +154,30 @@ np_css <- HTML("
   .np-page-title .np-page-meta {
     font-size: 12px; color: #5F6661; margin-top: 7px; letter-spacing: .01em;
   }
+  /* contextual park photograph behind the page title: the one bold move
+     borrowed from the reference, kept to a band so charts stay legible */
+  .np-hero { position: relative; min-height: 210px; padding: 30px 26px 26px;
+             display: flex; flex-direction: column; justify-content: flex-end;
+             background-size: cover; background-position: center 45%; color: #FFFFFF; }
+  .np-hero::before { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,25,12,.30) 0%, rgba(10,25,12,.90) 100%); }
+  .np-hero > * { position: relative; z-index: 1; }
+  .np-hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--primary-soft); margin-bottom: 9px; }
+  .np-hero h1 { font-family: var(--font-serif) !important; font-size: 40px;
+    font-weight: 400; letter-spacing: -.6px; line-height: 1.05;
+    margin: 0 0 9px; color: #FFFFFF; }
+  .np-hero p { font-size: 14px; color: rgba(255,255,255,.86); margin: 0; line-height: 1.5; }
+  .np-hero .np-page-meta { color: rgba(255,255,255,.68); margin-top: 9px; }
+  .np-hero-credit { position: absolute; right: 16px; bottom: 12px; z-index: 2;
+    font-size: 10px; color: rgba(255,255,255,.62); }
+  /* one dark feature card keeps the lime accent without glassmorphism */
+  .np-feature-wrap .box { background: #12210F !important; border-color: #2B4A2E !important; }
+  .np-feature-wrap .box .box-header { border-bottom-color: rgba(255,255,255,.12) !important; }
+  .np-feature-wrap .box .box-title { color: #F2F6EF !important; }
+  .np-feature-wrap .box .box-body, .np-feature-wrap .box .np-note { color: #D9E6D5 !important; }
+  .np-feature-wrap .box b, .np-feature-wrap .box strong { color: var(--primary-soft) !important; }
+  .np-feature-wrap .box .np-tag { background: var(--primary-soft); color: #112309; }
   .np-tag {
     display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
     text-transform: uppercase; color: var(--primary); background: var(--primary-tint);
@@ -177,10 +201,10 @@ np_css <- HTML("
   .content .row > div[class*=\"col-\"] { padding: 8px; }
 
   /* sidebar */
-  .main-sidebar { width: 220px !important; background-color: #fff !important;
+  .main-sidebar { width: 220px !important; background-color: #12210F !important;
                   border-right: 0 !important; padding-top: 0 !important; }
   .sidebar-menu > li > a {
-    color: #5F6661 !important; font-size: 13px; font-weight: 500;
+    color: #C3CEBF !important; font-size: 13px; font-weight: 500;
     letter-spacing: -.1px; border-radius: 10px; margin: 2px 10px; padding: 0 11px;
     height: 44px; display: flex; align-items: center; gap: 9px;
     border: 1px solid transparent !important;
@@ -189,25 +213,25 @@ np_css <- HTML("
   .sidebar-menu a > i { margin-right: 0 !important; }
   /* active = clean white pill with a hairline, green text/icon (reference) */
   .sidebar-menu > li.active > a {
-    background: #fff !important; color: var(--primary) !important;
-    border-color: var(--border) !important; font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--primary-soft), 0 1px 3px rgba(42,50,41,.08);
+    background: var(--primary-soft) !important; color: #112309 !important;
+    border-color: var(--primary-soft) !important; font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,.22);
     transform: translateX(2px);
   }
   .sidebar-menu > li:hover > a {
-    background-color: var(--bg-muted) !important; color: var(--text-primary) !important;
+    background-color: rgba(255,255,255,.08) !important; color: #FFFFFF !important;
   }
   .sidebar-menu > li > a > i,
   .sidebar-menu > li > a > span .np-icon { color: currentColor; }
   /* section headers and separators, as in the reference sidebar */
   .sidebar-menu .np-menu-head {
-    color: #5F6661 !important; font-size: 11.5px; font-weight: 600;
+    color: #8FA389 !important; font-size: 11.5px; font-weight: 600;
     letter-spacing: .01em; text-transform: none; margin: 14px 19px 3px;
     height: auto; padding: 0;
   }
   .sidebar-menu > li.np-menu-sep {
     height: 1px; margin: 11px 19px 2px; padding: 0;
-    border-top: 1px solid var(--border); display: block;
+    border-top: 1px solid rgba(255,255,255,.12); display: block;
   }
 
   /* cards */
@@ -253,25 +277,32 @@ np_css <- HTML("
     color: var(--text-primary) !important; box-shadow: none !important;
   }
   .selectize-control.single .selectize-input { padding: 11px 10px; }
+  .main-sidebar .selectize-control.single .selectize-input,
+  .main-sidebar .selectize-dropdown { background: #1B2F1A !important;
+    border-color: #33513A !important; color: #F2F6EF !important; }
+  .main-sidebar .selectize-input input,
+  .main-sidebar .selectize-input .item { color: #F2F6EF !important; }
+  .main-sidebar .selectize-dropdown .option { color: #E4EEE0 !important; }
+  .main-sidebar .selectize-dropdown .active { background: #2A4A2A !important; }
   .checkbox label, .radio label { font-size: 12px; color: var(--text-secondary); }
 
   /* filters: compact blocks with hairline separators */
   .np-filters { padding: 4px 14px 14px; }
-  .np-filter-title { color: #5F6661; font-size: 11.5px; font-weight: 600;
+  .np-filter-title { color: #AFC0AA; font-size: 11.5px; font-weight: 600;
                      letter-spacing: .01em; margin: 2px 5px 8px; }
   .np-filter-block { margin-bottom: 2px; }
   .np-filters .form-group { margin-bottom: 10px; }
-  .np-filters label { color: var(--text-secondary) !important; font-size: 11.5px; font-weight: 600;
+  .np-filters label { color: #AFC0AA !important; font-size: 11.5px; font-weight: 600;
                       margin-bottom: 2px; text-transform: uppercase; letter-spacing: .5px; }
   /* breathing room between a filter label and the control below it */
   .np-filters label.control-label { display: block; margin-bottom: 10px !important; }
   .np-filters .checkbox label, .np-filters .radio label {
-    color: var(--text-secondary) !important; font-size: 11.5px; text-transform: none; font-weight: 400;
+    color: #C3CEBF !important; font-size: 11.5px; text-transform: none; font-weight: 400;
   }
   .np-filters input[type=\"checkbox\"], .np-filters input[type=\"radio\"] {
-    accent-color: var(--primary) !important; width: 14px; height: 14px;
+    accent-color: var(--primary-soft) !important; width: 14px; height: 14px;
   }
-  .np-filter-sep { border: 0 !important; border-top: 1px solid var(--border) !important;
+  .np-filter-sep { border: 0 !important; border-top: 1px solid rgba(255,255,255,.12) !important;
                    margin: 12px 5px !important; }
   .np-months .shiny-options-group { display: grid; grid-template-columns: repeat(3, 1fr);
                                     gap: 5px 2px; }
@@ -282,13 +313,22 @@ np_css <- HTML("
   }
   .np-filters .checkbox, .np-filters .radio { margin: 0 !important; }
   .np-reset .btn { width: 100%; margin: 0 !important; box-sizing: border-box;
+                   background: transparent !important; border-color: #33513A !important;
+                   color: #E4EEE0 !important;
                    min-height: 44px; padding-left: 4px; padding-right: 4px;
                    font-size: 11.5px; white-space: nowrap; }
-  .np-filter-note { color: var(--text-secondary); font-size: 11.5px; line-height: 1.5;
+  .np-filter-note { color: #AFC0AA; font-size: 11.5px; line-height: 1.5;
                     margin: 10px 5px 0; }
-  .np-filters .irs-bar, .np-filters .irs-bar-edge { background: var(--primary); border-color: var(--primary); }
-  .np-filters .irs-from, .np-filters .irs-to, .np-filters .irs-single { background: var(--primary-tint); color: var(--text-primary); }
-  .np-filters .irs-slider { background: var(--primary); border-color: var(--primary); }
+  .np-filters .irs { margin-top: 14px; }
+  .np-filters .irs-line { background: #33513A !important; border-color: #33513A !important; }
+  .np-filters .irs-bar, .np-filters .irs-bar-edge { background: var(--primary-soft) !important; border-color: var(--primary-soft) !important; }
+  /* lift the selected-year bubbles above the track so they never collide with
+     the min/max labels on the dark sidebar */
+  .np-filters .irs-from, .np-filters .irs-to, .np-filters .irs-single {
+    top: -20px !important; background: var(--primary-soft) !important; color: #112309 !important;
+  }
+  .np-filters .irs-min, .np-filters .irs-max { background: rgba(255,255,255,.08) !important; color: #AFC0AA !important; }
+  .np-filters .irs-slider { background: var(--primary-soft) !important; border-color: #112309 !important; }
 
   /* shared pieces */
   .np-note { color: var(--text-secondary); font-size: 12.5px; margin: 9px 0 0; line-height: 1.6; }
@@ -384,10 +424,10 @@ np_css <- HTML("
   body.sidebar-collapse .sidebar-menu > li > a {
     justify-content: center !important; padding: 0 !important; margin: 4px 8px !important;
     height: 42px !important; border-radius: 14px !important;
-    background: var(--bg-muted) !important; color: var(--text-secondary) !important;
+    background: rgba(255,255,255,.07) !important; color: #C3CEBF !important;
   }
   body.sidebar-collapse .sidebar-menu > li.active > a {
-    background: var(--primary-tint) !important; color: var(--primary) !important;
+    background: var(--primary-soft) !important; color: #112309 !important;
   }
   body.sidebar-collapse .sidebar-menu > li > a .np-icon { color: currentColor; }
 
@@ -396,23 +436,23 @@ np_css <- HTML("
   .np-side-toggle {
     position: fixed; top: 12px; left: 198px; z-index: 2000;
     width: 44px; height: 44px; padding: 0; border-radius: 50%;
-    background: #fff; border: 1px solid var(--border);
-    box-shadow: 0 1px 4px rgba(42,50,41,.12); cursor: pointer;
+    background: #1B2F1A; border: 1px solid #33513A;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     transition: left 200ms ease, background 180ms ease;
   }
   body.sidebar-collapse .np-side-toggle { left: 42px; }
-  .np-side-toggle:hover { background: var(--primary-tint); }
+  .np-side-toggle:hover { background: #2A4A2A; }
   .np-side-arrow::before {
     content: '\\2039'; font-family: var(--font-sans); font-size: 15px;
-    font-weight: 700; color: var(--primary); line-height: 1;
+    font-weight: 700; color: var(--primary-soft); line-height: 1;
   }
   body.sidebar-collapse .np-side-arrow::before { content: '\\203A'; }
 
   /* language menu replaces the old search box */
   .np-side-lang { padding: 4px 12px 8px; }
   .np-side-lang-label {
-    display: block; color: #5F6661; font-size: 11.5px; font-weight: 600;
+    display: block; color: #AFC0AA; font-size: 11.5px; font-weight: 600;
     letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px;
   }
   .np-side-lang .selectize-control, .np-side-lang select { width: 100% !important; min-width: 0 !important; }
@@ -655,14 +695,7 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 1
       tabItem(tabName = "overview",
-        tags$div(class = "np-page-title",
-          tags$h1(txt("U.S. National Parks Access Dashboard",
-                      "Dasbor Akses Taman Nasional AS")),
-          tags$p(txt("Economy, climate and public access to nature, 2016-2025",
-                     "Ekonomi, iklim, dan akses publik ke alam, 2016-2025")),
-          tags$p(class = "np-page-meta",
-                 txt("63 national parks · 7,560 park-months · January 2016 - December 2025",
-                     "63 taman nasional · 7.560 taman-bulan · Januari 2016 - Desember 2025"))),
+        uiOutput("ov_hero"),
         fluidRow(class = "np-kpi-row",
           valueBoxOutput("ov_kpi_total", 3),
           valueBoxOutput("ov_kpi_avg", 3),
@@ -687,10 +720,12 @@ ui <- dashboardPage(
           box(width = 7, status = "primary",
               title = txt("Visits per year", "Kunjungan per tahun"),
               plotlyOutput("ov_year", height = 300)),
-          box(width = 5, status = "success",
-              title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
-                              txt("Main finding", "Temuan utama")),
-              uiOutput("ov_finding"))
+          tags$div(class = "np-feature-wrap",
+            box(width = 5, status = "success",
+                title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
+                                txt("Main finding", "Temuan utama")),
+                uiOutput("ov_finding"))
+          )
         ),
         fluidRow(
           box(width = 12, status = "info",
@@ -1251,6 +1286,36 @@ server <- function(input, output, session) {
     DATA$panel %>%
       filter(year <= 2019, month %in% months_sel(),
              park_id %in% parks_f()$park_id)
+  })
+
+  # The Overview hero uses a real, credited park photograph from the cleaned
+  # media table and follows the first park in the current filter.
+  output$ov_hero <- renderUI({
+    lg <- lang()
+    pf <- parks_f()
+    pid <- if (nrow(pf)) pf$park_id[1] else "yosemite"
+    mm <- DATA$media[DATA$media$park_id == pid, ]
+    if (!nrow(mm)) mm <- DATA$media[DATA$media$park_id == "yosemite", ]
+    if (!nrow(mm)) mm <- DATA$media[1, ]
+    photo <- mm$photo_url[1]
+    park <- if (nrow(mm)) mm$park_name[1] else "U.S. National Parks"
+    credit <- mm$photo_credit[1]
+    lic <- mm$photo_license[1]
+    tags$div(
+      class = "np-hero",
+      style = sprintf("background-image:url('%s');", photo),
+      tags$div(class = "np-hero-kicker",
+               paste0(lang_pick("Featured park · ", "Taman pilihan · ", lg), park)),
+      tags$h1(lang_pick("U.S. National Parks Access Dashboard",
+                        "Dasbor Akses Taman Nasional AS", lg)),
+      tags$p(lang_pick("Economy, climate and public access to nature, 2016-2025",
+                       "Ekonomi, iklim, dan akses publik ke alam, 2016-2025", lg)),
+      tags$p(class = "np-page-meta",
+             lang_pick("63 national parks · 7,560 park-months · January 2016 - December 2025",
+                       "63 taman nasional · 7.560 taman-bulan · Januari 2016 - Desember 2025", lg)),
+      tags$span(class = "np-hero-credit",
+                paste0(lang_pick("Photo: ", "Foto: ", lg), credit, " / ", lic))
+    )
   })
 
   output$ov_kpi_total <- renderValueBox({
