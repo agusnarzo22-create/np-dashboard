@@ -64,6 +64,11 @@ PAL <- c(climate = "#3A6E1C", economy = "#87C65D", access = "#112309",
          urban = "#87C65D", remote = "#112309",
          accent = "#112309", tint = "#E8F6DD")
 
+# Shaded band that marks March 2020 - December 2021 in the visit charts. Ink at
+# 10% opacity keeps it inside the single-hue palette instead of introducing a
+# second accent colour.
+COVID_FILL <- "rgba(17,35,9,0.10)"
+
 theme_np <- function(base_size = 12) {
   theme_minimal(base_size = base_size, base_family = "Inter") +
     theme(panel.grid.minor = element_blank(),

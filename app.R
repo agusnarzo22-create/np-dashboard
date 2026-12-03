@@ -963,8 +963,8 @@ ui <- dashboardPage(
       tabItem(tabName = "business",
         tags$div(class = "np-page-title",
           tags$h1(txt("Business Ideas", "Ide Bisnis")),
-          tags$p(txt("One concrete idea per park, each traced back to that park's own numbers - a shortlist, not a market study",
-                     "Satu ide konkret per taman, masing-masing ditelusuri ke angka taman itu sendiri - daftar pendek, bukan studi pasar"))),
+          tags$p(txt("Up to three concrete ideas per park, each traced back to that park's own numbers - a shortlist, not a market study",
+                     "Paling banyak tiga ide konkret per taman, masing-masing ditelusuri ke angka taman itu sendiri - daftar pendek, bukan studi pasar"))),
         fluidRow(
           box(width = 12, status = "info",
               title = txt("Where is the business opportunity?", "Di mana peluang bisnisnya?"),
@@ -1240,7 +1240,7 @@ server <- function(input, output, session) {
             hovertemplate = "%{x|%b %Y}<br>%{y:,.0f}<extra></extra>") %>%
       layout(shapes = list(list(type = "rect", xref = "x", yref = "paper",
                                 x0 = COVID_START, x1 = COVID_END, y0 = 0, y1 = 1,
-                                fillcolor = "rgba(11,91,71,0.10)",
+                                fillcolor = COVID_FILL,
                                 line = list(width = 0))),
              xaxis = list(title = ""),
              yaxis = list(title = "", tickformat = "~s", rangemode = "tozero")) %>%
@@ -1470,7 +1470,7 @@ server <- function(input, output, session) {
       layout(
         shapes = list(list(type = "rect", xref = "x", yref = "paper",
                            x0 = COVID_START, x1 = COVID_END, y0 = 0, y1 = 1,
-                           fillcolor = "rgba(11,91,71,0.10)", line = list(width = 0))),
+                           fillcolor = COVID_FILL, line = list(width = 0))),
         margin = list(l = 1, r = 1, t = 1, b = 1),
         xaxis = list(visible = FALSE), yaxis = list(visible = FALSE),
         showlegend = FALSE) %>%
