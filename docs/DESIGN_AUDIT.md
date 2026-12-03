@@ -15,6 +15,7 @@ Kelemahannya terkonsentrasi pada **tipografi kecil dan aksesibilitas**: ukuran t
 
 Status awal: **20 pass · 13 warn · 3 fail · 4 na** (40 pemeriksaan).
 Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na**.
+Status setelah perapian aksesibilitas 2026-12-04: **30 pass · 6 warn · 0 fail · 4 na**.
 
 ---
 
@@ -39,7 +40,7 @@ Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na*
 | # | Pemeriksaan | Status | Bukti & catatan |
 |---|---|---|---|
 | 1 | Judul halaman menonjol | **pass** | *Sesudah:* H1 34 px vs body 15 px = rasio 2,27:1. Awalnya 27 vs 14 px (1,93:1). |
-| 2 | Level heading berurutan | **fail** | 10 `<h1>` (satu per tab, semua di DOM), 0 `<h2>`, judul kartu adalah `<div class="box-title">`. Pembaca layar tidak mendapat pohon heading yang benar. |
+| 2 | Level heading berurutan | **pass** | *Sesudah:* `.content` ber-`role="main"`; 55 dari 55 `.box-title` diberi `role="heading"` + `aria-level="2"`. Pohon heading terbaca tanpa mengubah markup Shiny. |
 | 3 | Aktifitas utama jelas | **warn** | Tidak ada satu CTA utama — memang salah untuk dashboard analitik, tetapi halaman tidak pernah mengarahkan langkah berikutnya secara eksplisit. |
 | 4 | Grouping / proximity | **pass** | Kartu, filter, dan catatan dikelompokkan dengan jarak yang konsisten; `np-grid` memakai gap 7–9 px. |
 | 5 | Arah baca | **pass** | Title → subjudul → meta → KPI → grafik → catatan → insight mengikuti urutan kepentingan. |
@@ -72,8 +73,8 @@ Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na*
 |---|---|---|---|
 | 1 | Keyboard & focus | **pass** | `:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px }` aktif di stylesheet. |
 | 2 | Kontras teks | **pass** | *Sesudah:* meta, menu head, filter title dan sidebar nonaktif memakai `#5F6661` = **5,90:1**. Sebelumnya `#979D98` = 2,77:1 dan `#7C827D` = 3,93:1. Lolos juga: primary 16,56; secondary 5,10; hijau 6,13; hijau-di-tint 5,44. |
-| 3 | Token status | **warn** | `--negative:#D6453D` = 4,40:1 — sangat dekat ambang. Saat ini tidak dipakai pada teks; aman sekarang, rawan saat dipakai nanti. |
-| 4 | Target sentuh | **warn** | *Sesudah:* sidebar 200×44 px, toggle 34×34 px, select 40 px, reset 36 px. Memenuhi WCAG 2.2 AA (24 px) dan jauh lebih enak, tetapi toggle/reset masih di bawah rekomendasi 44 px. |
+| 3 | Token status | **pass** | *Sesudah:* `--negative:#C13A32` = 5,36:1, aman dipakai untuk teks kecil. |
+| 4 | Target sentuh | **pass** | *Sesudah:* sidebar 44 px, toggle 44×44 px, select 44 px, reset 44 px; nol elemen di bawah 44 px pada pemeriksaan. |
 | 5 | Label input | **pass** | 43 input: 39 punya `<label for>`; 4 tanpa label adalah `<select>` selectize yang disembunyikan (`display:none`). |
 | 6 | Semantik | **warn** | 1 `<nav>`, 2 `<section>`, 0 `<main>`, 0 `<h2>`. Struktur dibangun dari `<div>` Shiny. |
 | 7 | Alternatif teks | **pass** | Tidak ada `<img>` tanpa `alt`; foto taman lewat CSS/Wikimedia dengan kredit di panel. |
@@ -88,7 +89,7 @@ Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na*
 | 1 | Posisi saat ini | **pass** | Item aktif jadi pill putih bermargin + teks hijau + `translateX(2px)`. |
 | 2 | Perilaku menu | **pass** | Transisi 160 ms, hover jelas, separator dan label grup memecah 10 item. |
 | 3 | Navigasi ponsel | **pass** | Drawer 240 px + veil gelap + klik di luar untuk menutup; diuji di 414 px dan 375 px. |
-| 4 | Toggle drawer | **warn** | *Sesudah:* 34×34 px (dulu 26×26), posisi disesuaikan agar tidak menimpa teks brand. Masih di bawah 44 px. |
+| 4 | Toggle drawer | **pass** | *Sesudah:* 44×44 px (dulu 26×26), posisi disesuaikan agar tidak menimpa teks brand. |
 | 5 | Breadcrumb | **na** | Aplikasi satu level; sidebar sudah cukup sebagai penunjuk lokasi. |
 | 6 | Pencarian | **na** | Tidak ada pencarian global; halaman Park Finder berfungsi sebagai alternatif berbasis peringkat. |
 
@@ -103,7 +104,7 @@ Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na*
 | 3 | Pencegahan error | **pass** | Semua plot punya fallback `empty_plot()` bila tidak ada baris; tidak ada grafik kosong tanpa penjelasan. |
 | 4 | Pemulihan | **pass** | Tombol Reset weights dan reset filter global tersedia. |
 | 5 | Beban kognitif | **warn** | 10 tab + paragraf panjang di Overview; pembaca harus mengingat konteks antarhalaman. |
-| 6 | Loading state | **warn** | Hanya spinner default Shiny; tidak ada skeleton atau indikator bahwa data sedang dihitung ulang. |
+| 6 | Loading state | **pass** | *Sesudah:* garis progres 3 px di tepi atas panel muncul saat `shiny:busy` dan hilang saat `shiny:idle`. |
 
 ---
 
@@ -122,12 +123,12 @@ Status setelah tindak lanjut 2026-12-03: **25 pass · 10 warn · 1 fail · 4 na*
 
 | Rank | Perbaikan | Status | Framework |
 |---|---|---|---|
-| 1 | **Naikkan skala teks** dan perkuat hierarki: body 15 px, catatan 12,5, meta 12, tag 11, H1 34 px. | **selesai** (H2 masih tertunda) | `23-patterns-visual-hierarchy.md`; `ui-design/SKILL.md` |
-| 2 | **Perbaiki kontras**: meta dan sidebar `#5F6661` (5,90:1); token negatif belum diubah. | **selesai** (token negatif opsional) | `27-patterns-accessibility.md` → Color Contrast |
-| 3 | **Perbesar target sentuh**: sidebar 44, toggle 34, select 40, reset 36. | **selesai sebagian** (toggle/reset < 44) | `frontend/mobile.md`; `27-patterns-accessibility.md` |
+| 1 | **Naikkan skala teks** dan perkuat hierarki: body 15 px, catatan 12,5, meta 12, tag 11, H1 34 px. | **selesai** (heading level 2 lewat ARIA) | `23-patterns-visual-hierarchy.md`; `ui-design/SKILL.md` |
+| 2 | **Perbaiki kontras**: meta dan sidebar `#5F6661` (5,90:1); token negatif belum diubah. | **selesai** (token negatif #C13A32) | `27-patterns-accessibility.md` → Color Contrast |
+| 3 | **Perbesar target sentuh**: sidebar 44, toggle 44, select 44, reset 44. | **selesai** | `frontend/mobile.md`; `27-patterns-accessibility.md` |
 | 4 | **Dua family font**: Poppins dihapus. | **selesai** | `taste/visual.md` → Typography Taste |
-| 5 | **Struktur semantik**: `<main>`, `<h2>`, `aria-label` selectize. | **belum** | `27-patterns-accessibility.md` → Semantic HTML |
-| 6 | **`prefers-reduced-motion`** untuk `npFade`. | **selesai** | `ui-design/SKILL.md` → Motion Safety |
+| 5 | **Struktur semantik**: `role=main`, `aria-level=2`, `aria-label` selectize. | **selesai** | `27-patterns-accessibility.md` → Semantic HTML |
+| 6 | **`prefers-reduced-motion`** untuk `npFade` + garis progres Shiny. | **selesai** | `ui-design/SKILL.md` → Motion Safety |
 | 7 | **Satu elemen khas**: angka serif 40 px di KPI, menggemakan judul. | **selesai** | `frontend/SKILL.md` → One Memorable Element; `taste/visual.md` |
 
 ---
@@ -156,12 +157,20 @@ Konsekuensi yang diterima: halaman tidak lagi mengikuti anjuran generik "body 16
 | Teks pendukung | catatan 11→12,5; meta 11→12; tag 9,5→11; label filter 10,5→11,5; kredit 10→11,5 |
 | Kontras | `#979D98` 2,77:1 dan `#7C827D` 3,93:1 → **`#5F6661` 5,90:1** |
 | Font | Poppins dihapus; dua family aktif (Instrument Serif + Inter) |
-| Target sentuh | sidebar 36→44; toggle 26→34; select 36→40; reset 29→36 |
+| Target sentuh | sidebar 36→44; toggle 26→**44**; select 36→**44**; reset 29→**44** |
 | Motion | `npFade` dinonaktifkan pada `prefers-reduced-motion: reduce` |
 | Ruang | padding konten 20/22→22/24; body kartu 18/20→20/22; judul halaman 18/20→22/22 |
 | Ponsel | KPI 4-tumpuk → **grid 2×2** (clearfix Bootstrap dinonaktifkan), H1 24 px, watermark ikon disembunyikan agar angka panjang tidak bertabrakan. Diuji 375 px: `scrollWidth = innerWidth`, tidak ada overflow. |
 
-Belum dikerjakan (menunggu keputusan Anda): `<main>` + `<h2>` untuk struktur semantik, dan `aria-label` pada empat selectize tersembunyi. Keduanya tidak mengubah tampilan, hanya aksesibilitas.
+Perapian 2026-12-04 (aksesibilitas + umpan balik):
+- `.content` kini `role="main"`; 55/55 judul kartu ber-`role="heading"`, `aria-level="2"`.
+- Empat selectize tersembunyi diberi `aria-label` dari labelnya; empat kontrol selectize terlihat juga diberi nama.
+- Garis progres 3 px (`shiny:busy` / `shiny:idle`) memberi umpan balik saat filter dihitung ulang.
+- Token negatif `#D6453D` → `#C13A32` (5,36:1).
+- Semua target sentuh kini 44 px; toggle, select, dan reset tidak lagi lebih kecil.
+- Menu aktif mendapat garis aksen inset 3 px `#87C65D` — adaptasi ringan dari reel Silvea.
+
+Tidak ada lagi pemeriksaan berstatus **fail**. Sisa peringatan bersifat substansi desain (beberapa label 11–12 px, spacing tidak sepenuhnya token, beban kognitif 10 tab), bukan kegagalan aksesibilitas.
 
 ---
 

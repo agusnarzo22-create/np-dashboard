@@ -99,7 +99,7 @@ np_css <- HTML("
     --border:#E8E9E7; --primary:#3A6E1C; --primary-soft:#87C65D;
     --primary-tint:#E8F6DD; --neutral-chart:#B4B6B5;
     --text-primary:#112309; --text-secondary:#6B6F6D;
-    --positive:#3A6E1C; --positive-bg:#E8F6DD; --negative:#D6453D;
+    --positive:#3A6E1C; --positive-bg:#E8F6DD; --negative:#C13A32;
     --tooltip-bg:#112309;
     --radius-card:12px; --radius-shell:28px; --radius-chip:8px; --radius-badge:6px;
     --font-serif:'Instrument Serif', Georgia, serif;
@@ -164,8 +164,13 @@ np_css <- HTML("
   .content-wrapper {
     margin: 14px 14px 14px 236px; border-radius: var(--radius-shell);
     box-shadow: 0 18px 50px rgba(24,45,35,.10), 0 1px 2px rgba(0,0,0,.04);
-    overflow: hidden; background: #fff !important;
+    overflow: hidden; background: #fff !important; position: relative;
   }
+  /* thin progress line shown while Shiny recomputes a filter */
+  .np-busy { position: absolute; top: 0; left: 0; height: 3px; width: 0;
+             background: var(--primary-soft); z-index: 1200;
+             transition: width 500ms ease, opacity 200ms ease; opacity: 0; }
+  .np-busy.on { width: 100%; opacity: 1; }
   .content { padding: 22px 24px 30px; }
   /* FinPilot card grid: 16px gutters instead of Bootstrap's 30px */
   .content .row { margin-left: -8px; margin-right: -8px; }
@@ -186,7 +191,8 @@ np_css <- HTML("
   .sidebar-menu > li.active > a {
     background: #fff !important; color: var(--primary) !important;
     border-color: var(--border) !important; font-weight: 600;
-    box-shadow: 0 1px 3px rgba(42,50,41,.08); transform: translateX(2px);
+    box-shadow: inset 3px 0 0 var(--primary-soft), 0 1px 3px rgba(42,50,41,.08);
+    transform: translateX(2px);
   }
   .sidebar-menu > li:hover > a {
     background-color: var(--bg-muted) !important; color: var(--text-primary) !important;
@@ -246,7 +252,7 @@ np_css <- HTML("
     font-family: var(--font-sans) !important; font-size: 12px !important;
     color: var(--text-primary) !important; box-shadow: none !important;
   }
-  .selectize-control.single .selectize-input { padding: 9px 10px; }
+  .selectize-control.single .selectize-input { padding: 11px 10px; }
   .checkbox label, .radio label { font-size: 12px; color: var(--text-secondary); }
 
   /* filters: compact blocks with hairline separators */
@@ -276,7 +282,7 @@ np_css <- HTML("
   }
   .np-filters .checkbox, .np-filters .radio { margin: 0 !important; }
   .np-reset .btn { width: 100%; margin: 0 !important; box-sizing: border-box;
-                   min-height: 36px; padding-left: 4px; padding-right: 4px;
+                   min-height: 44px; padding-left: 4px; padding-right: 4px;
                    font-size: 11.5px; white-space: nowrap; }
   .np-filter-note { color: var(--text-secondary); font-size: 11.5px; line-height: 1.5;
                     margin: 10px 5px 0; }
@@ -388,14 +394,14 @@ np_css <- HTML("
   /* collapse arrow is fixed to the viewport so it survives collapsing
      (and the mobile off-canvas state) instead of moving with the sidebar */
   .np-side-toggle {
-    position: fixed; top: 12px; left: 203px; z-index: 2000;
-    width: 34px; height: 34px; padding: 0; border-radius: 50%;
+    position: fixed; top: 12px; left: 198px; z-index: 2000;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%;
     background: #fff; border: 1px solid var(--border);
     box-shadow: 0 1px 4px rgba(42,50,41,.12); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     transition: left 200ms ease, background 180ms ease;
   }
-  body.sidebar-collapse .np-side-toggle { left: 47px; }
+  body.sidebar-collapse .np-side-toggle { left: 42px; }
   .np-side-toggle:hover { background: var(--primary-tint); }
   .np-side-arrow::before {
     content: '\\2039'; font-family: var(--font-sans); font-size: 15px;
@@ -432,8 +438,8 @@ np_css <- HTML("
     }
     .content-wrapper,
     body.sidebar-collapse .content-wrapper { margin: 8px !important; border-radius: 18px; }
-    .np-side-toggle { left: 9px !important; top: 12px !important; }
-    body.sidebar-open .np-side-toggle { left: 204px !important; }
+    .np-side-toggle { left: 4px !important; top: 12px !important; }
+    body.sidebar-open .np-side-toggle { left: 196px !important; }
     /* keep the KPI row as a 2x2 block on phones: four stacked cards push the
        first chart below the fold and make the page feel longer than it is */
     .np-kpi-row { display: grid !important; grid-template-columns: 1fr 1fr;
@@ -478,6 +484,40 @@ np_js <- HTML("
     document.body.appendChild(veil);
   }
 
+  // Screen-reader structure without touching Shiny's generated markup:
+  // the content region becomes main, card titles become level-2 headings,
+  // and the hidden selects behind selectize receive a readable name.
+  function npSemantics() {
+    var main = document.querySelector('.content');
+    if (main && main.getAttribute('role') !== 'main') main.setAttribute('role', 'main');
+    document.querySelectorAll('.box-title').forEach(function (el) {
+      if (!el.hasAttribute('role')) {
+        el.setAttribute('role', 'heading');
+        el.setAttribute('aria-level', '2');
+      }
+    });
+    document.querySelectorAll('select.shiny-input-select').forEach(function (s) {
+      var lab = document.querySelector('label[for=' + s.id + ']');
+      var name = lab ? lab.textContent.trim() : s.id.replace(/_/g, ' ');
+      if (!s.getAttribute('aria-label')) s.setAttribute('aria-label', name);
+      var input = s.parentNode && s.parentNode.querySelector
+        ? s.parentNode.querySelector('.selectize-input') : null;
+      if (input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', name);
+    });
+  }
+
+  // Thin line at the top of the panel while Shiny recomputes a filter.
+  function npBusyBar() {
+    if (document.querySelector('.np-busy')) return;
+    var host = document.querySelector('.content-wrapper');
+    if (!host) return;
+    var bar = document.createElement('div');
+    bar.className = 'np-busy';
+    host.appendChild(bar);
+    $(document).on('shiny:busy', function () { bar.classList.add('on'); });
+    $(document).on('shiny:idle', function () { bar.classList.remove('on'); });
+  }
+
   // Delegated click: works whether the toggle is rendered before or after
   // this script runs, and survives Shiny re-rendering the sidebar.
   document.addEventListener('click', function (e) {
@@ -497,7 +537,9 @@ np_js <- HTML("
       a.setAttribute('title', a.innerText.trim());
     });
     npEnsureVeil();
-    new MutationObserver(function () { npApplyLang(); })
+    npSemantics();
+    npBusyBar();
+    new MutationObserver(function () { npApplyLang(); npSemantics(); })
       .observe(document.body, { childList: true, subtree: true });
   });
 ")
