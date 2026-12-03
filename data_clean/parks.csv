@@ -31,7 +31,7 @@ guadalupe_mountains,Guadalupe Mountains,Texas,1972,86367,349.5148486334208,,31.9
 haleakala,Haleakala,Hawaii,1961,30183,122.1462673972992,,20.72,-156.17,0,,,paid,30,15,55,0,Vehicle pass lasts 3 days,HI,Hawaii,West,187.28482503433858,Remote
 hawaii_volcanoes,Hawaii Volcanoes,Hawaii,1916,335259,1356.7450373174017,,19.38,-155.2,1,Hawaii Volcanoes National Park,1987,paid,30,15,55,0,Annual option is the Hawai’i Tri-Park pass,HI,Hawaii,West,350.6479487540452,Remote
 hot_springs,Hot Springs,Arkansas,1921,555000,2246.005314432,,34.51,-93.05,0,,,free,0,0,,,No entrance fee,AR,Arkansas,South,282.9064205862336,Remote
-indiana_dunes,Indiana Dunes,Indiana,2019,218200,883.02407136768,rescaled x100 (source mixed acres/hundreds of acres),41.65,-87.05,0,,,paid,25,15,45,0,,IN,Indiana,Midwest,54.480034949436074,Urban-adjacent
+indiana_dunes,Indiana Dunes,Indiana,2019,15349,62.115199227417605,overridden with NPS total acreage (source units mixed),41.65,-87.05,0,,,paid,25,15,45,0,,IN,Indiana,Midwest,54.480034949436074,Urban-adjacent
 isle_royale,Isle Royale,Michigan,1940,527000,2132.6933346048,,48.1,-88.55,0,,,paid,,7,60,0,"$7 per person per day, Apr 16-Oct 31",MI,Michigan,Midwest,500.5086000438363,Remote
 joshua_tree,Joshua Tree,California,1994,795156,3217.8821654098947,,33.79,-115.9,0,,,paid,30,15,55,0,,CA,California,West,166.978078737672,Remote
 katmai,Katmai,Alaska,1918,4093077,16564.094944827724,,58.5,-155,0,,,free,0,0,,,No entrance fee,AK,Alaska,West,2461.90668938994,Remote
@@ -46,7 +46,7 @@ mount_rainier,Mount Rainier,Washington,1899,23638,95.6595921126912,,46.88,-121.7
 new_river_gorge,New River Gorge,West Virginia,2020,70000,283.279949568,,37.87,-81.03,0,,,free,0,0,,,No entrance fee,WV,West Virginia,South,287.67006270863226,Remote
 north_cascades,North Cascades,Washington,1968,505000,2043.6624933120002,,48.7,-121.2,0,,,free,0,0,,,Camping fees apply,WA,Washington,West,147.3610904505269,Remote
 olympic,Olympic,Washington,1938,9227,37.3403442094848,,47.97,-123.5,1,Olympic National Park,1981,paid,30,15,55,0,,WA,Washington,West,96.13545411727439,Urban-adjacent
-petrified_forest,Petrified Forest,Arizona,1962,146900,594.48320845056,rescaled x100 (source mixed acres/hundreds of acres),35.07,-109.78,0,,,paid,25,15,45,0,,AZ,Arizona,West,277.0039693424594,Remote
+petrified_forest,Petrified Forest,Arizona,1962,221391,895.9375902115585,overridden with NPS total acreage (source units mixed),35.07,-109.78,0,,,paid,25,15,45,0,,AZ,Arizona,West,277.0039693424594,Remote
 pinnacles,Pinnacles,California,2013,26000,105.2182669824,,36.49,-121.18,0,,,paid,30,15,55,0,,CA,California,West,113.65435538692309,Remote
 redwood,Redwood,California,1968,131938,533.9341426586112,,41.3,-124,1,Redwood National and State Parks,1980,free,0,0,,,Some state-park day-use areas charge,CA,California,West,370.45676649672185,Remote
 rocky_mountain,Rocky Mountain,Colorado,1915,265807,1075.6827650688767,,40.34,-105.68,0,,,paid,35,20,70,100,7-day prices,CO,Colorado,West,88.88991077557044,Urban-adjacent

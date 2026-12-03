@@ -56,7 +56,7 @@
   parks with missing area/coordinate/state: 0
   park_type split: Remote=54 | Urban-adjacent=9
   UNESCO parks: 14
-  AREA RESCALED from source: Capitol Reef=241,900, Indiana Dunes=218,200, Petrified Forest=146,900, Shenandoah=199,200, White Sands=145,800, Zion=146,600
+  AREA RESCALED from source: Capitol Reef=241,900, Indiana Dunes= 15,349, Petrified Forest=221,391, Shenandoah=199,200, White Sands=145,800, Zion=146,600
   -> verify these against nps.gov before publication; Indiana Dunes
      and Petrified Forest still look doubtful after rescaling.
 
@@ -88,4 +88,4 @@ WRITING OUTPUTS
   wrote panel_month.csv           7560 rows x 30 cols
   wrote park_summary.csv            63 rows x 45 cols
 
-Done. Tables written to D:\Opencode\projects\NPDashboard/data_clean
+Done. Tables written to D:\Workbuddy\projects\NPDashboard/data_clean

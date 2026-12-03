@@ -63,7 +63,7 @@ Foto dan deskripsi taman diambil tanpa API key dari Wikipedia (pageimages + intr
 | Masalah yang ditemukan | Dampak jika dibiarkan | Penanganan | Status |
 |---|---|---|---|
 | `Belanja Wisatawan` dalam **ribuan USD**, bukan USD | Belanja tampak 1.000× terlalu kecil; elastisitas dan peringkat nilai ekonomi salah | Dikonversi ×1.000 sebelum deflasi | Selesai |
-| Enam ukuran taman ditulis dalam **ratusan acre** (Capitol Reef, Indiana Dunes, Petrified Forest, Shenandoah, White Sands, Zion) | Luas tampak 100× terlalu kecil; `park_type` dan analisis keterpencilan meleset | Dideteksi dari pita nilai, dikali 100, dicatat per taman | Selesai, 2 nilai masih meragukan |
+| Enam ukuran taman ditulis dalam **ratusan acre** (Capitol Reef, Indiana Dunes, Petrified Forest, Shenandoah, White Sands, Zion) | Luas tampak 100× terlalu kecil; `park_type` dan analisis keterpencilan meleset | Dideteksi dari pita nilai, dikali 100, dicatat per taman; dua yang masih salah (Indiana Dunes, Petrified Forest) diganti luas total NPS 15.349 dan 221.391 acre | Selesai |
 | Desimal pada data kesehatan mental hilang (mis. `4.42` menjadi `442`) | Rata-rata hari buruk dan persentase distres tidak masuk akal | Pemisah dibersihkan, posisi desimal dipilih dalam rentang plausibel, tie-break memakai median kolom | Selesai (heuristik) |
 | Nama taman tidak seragam: `National Park of American Samoa` vs `American Samoa`, `Hawai’i` vs `Hawaii` | Join gagal diam-diam; taman hilang dari panel | Tabel alias + normalisasi apostrof dan mojibake | Selesai |
 | 178 taman-bulan dengan kunjungan nol | `log(0)` tidak terdefinisi | Dipakai `log(1 + kunjungan)` | Selesai |
@@ -184,6 +184,10 @@ Keterangan: `μi` = efek tetap taman, `λt` = efek tetap tahun (two-way within).
 
 Elastisitas yang mendekati satu berarti belanja per kunjungan praktis konstan. Pertumbuhan kunjungan tidak otomatis menaikkan nilai per wisatawan; untuk itu diperlukan strategi yang mengubah komposisi belanja, bukan sekadar menambah jumlah orang.
 
+**Batas interpretasi.** Sebagian dari hasil ini melekat pada cara data dibangun. NPS mengestimasi belanja wisatawan dengan mengalikan kunjungan dengan belanja rata-rata per pengunjung (metodologi *Visitor Spending Effects*), sehingga seri belanja dan seri kunjungan tidak independen. Bukti empirisnya: di dalam satu taman, belanja per kunjungan hanya berubah sekitar **8,3%** (median CV antar tahun), dan log kunjungan sendirian menjelaskan **84,4%** variasi within belanja. Karena itu angka 0,9737 sebaiknya dibaca sebagai "hubungan proporsional yang konsisten dengan konstruksi data", bukan sebagai temuan perilaku bahwa setiap kunjungan tambahan membelanjakan uang sebesar itu.
+
+Uji yang lebih tajam karena itu dijalankan pada **belanja per kunjungan**, bukan pada total: regresi `log(belanja per kunjungan)` pada `log(kunjungan)` dengan efek tetap taman dan tahun memberi koefisien **−0,0263** (SE 0,0180; p = 0,144). Secara aljabar koefisien ini identik dengan uji H₀: elastisitas = 1 — jadi bukan bukti independen, melainkan cara membaca yang lebih langsung: tidak ada indikasi bahwa taman kehilangan belanja per kunjungan ketika menjadi lebih ramai. Yang benar-benar informatif adalah **level** belanja per kunjungan (USD 45–1.947, median USD 101), karena sebaran itulah yang bisa diubah oleh kota penyangga.
+
 ### 3.3 Sensitivitas: apa yang akan dikatakan sampel penuh
 
 | Spesifikasi | N | R² within | β bensin | β pengangguran | β bebas biaya | β COVID |
@@ -300,7 +304,8 @@ Setiap grafik atau tabel yang tidak langsung terbaca diberi **kotak pembacaan** 
 - Persamaan Model 2, estimator two-way, N, taman, R² within, periode, dan metode galat baku.
 - Tabel koefisien (satu baris) dengan CI, dengan panduan bahwa satu-satunya angka adalah **elastisitas** 0,9737, selang [0,9385; 1,0089] memuat 1, dan ini bukan jumlah dolar.
 - Tiga kartu perhitungan: elastisitas, efek +10% kunjungan (+9,72% memakai 1,10^ε, bukan 10×ε), dan nilai dolar pada taman-tahun rata-rata ($17,0 juta). Catatan: semua angka dalam dolar 2024.
-- Sebaran log kunjungan vs log belanja riil, dengan panduan bahwa kemiringan garis adalah elastisitas, titik di atas garis menangkap belanja lebih dari prediksinya; estimasi sebenarnya menghilangkan rata-rata taman dan tahun.
+- Sebaran log kunjungan vs log belanja riil, dengan **dua garis**: garis titik-titik adalah OLS biasa melalui seluruh sebaran (kemiringan ≈ 0,72, mencampur perbedaan antar taman dan antar waktu), sedangkan garis penuh adalah estimasi within 0,9737 yang digambar melalui titik pusat sebaran. Panduan menjelaskan mengapa keduanya berbeda dan bahwa estimasi sebenarnya menghapus rata-rata taman dan tahun.
+- Kotak **"What Model 2 concludes"** menyebut bahwa elastisitas yang mendekati 1 sebagian melekat pada data: NPS menyusun seri belanja dari kunjungan × belanja rata-rata per pengunjung, dan di dalam satu taman belanja per kunjungan hanya bergerak sekitar 8,3% (median antar tahun). Uji ekuivalen pada belanja per kunjungan memberi koefisien −0,026 (p = 0,144), jadi keseimbangan proporsional tidak bisa ditolak. Yang informatif adalah **level** belanja per kunjungan (USD 45–1.947, median 101), bukan kemiringannya.
 - 12 taman dengan belanja per kunjungan tertinggi, dengan median 63 taman ≈ $101 per kunjungan; panduan menekankan ini pasar, bukan destinasi.
 - Tren belanja riil dan lapangan kerja 2016–2024 (batang + garis pada sumbu kanan) dengan panduan dua sumbu dan penegasan bahwa belanja wisatawan ≠ pendapatan taman.
 - Tabel 15 taman dengan belanja riil terbesar, dengan catatan bahwa peringkat tinggi bisa karena ramai, bukan karena belanja per kunjungan tinggi.
@@ -403,7 +408,7 @@ Contoh keluaran: **Katmai** mendapat skor 89,3 dengan tiga ide sekaligus — pak
 
 **Unduhan.** Panel terfilter, ringkasan taman, koefisien Model 1, dan seluruh ide bisnis dapat diunduh sebagai CSV.
 
-**Warna.** Hijau tua `#2E7D6F` untuk iklim dan elemen utama, oranye `#C2703D` untuk ekonomi, biru `#4A6FA5` untuk akses, abu `#8C8C8C` untuk kontrol, merah `#B23A48` untuk guncangan COVID. Warna konsisten antara grafik, lencana, dan kartu.
+**Warna.** Satu sistem hijau sesuai `Design.MD`: `#112309` (tinta, kontrol, guncangan COVID), `#3A6E1C` (iklim dan elemen utama), `#87C65D` (ekonomi dan data pendamping), `#B4B6B5` (musiman). Tidak ada biru, oranye, atau merah pada lapisan data; satu-satunya warna non-hijau adalah `#D6453D` untuk status negatif. Warna konsisten antara grafik, lencana, dan kartu.
 
 **Keterbacaan.** Setiap grafik punya catatan satu-dua kalimat yang menjelaskan cara membacanya, termasuk peringatan bila pola visual menyesatkan (misalnya perbandingan mentah hari bebas biaya).
 
@@ -564,6 +569,7 @@ Catatan: peta dasar OpenStreetMap tetap membawa warna aslinya; yang monokrom ada
 | `model1_sensitivity.csv` | Sampel utama vs sampel penuh |
 | `model1_worked.csv` | Nilai efek untuk kartu perhitungan |
 | `model2_coef.csv`, `model2_fit.csv`, `model2_worked.csv` | Hasil Model 2 |
+| `model2_pervisit_test.csv` | Uji belanja per kunjungan terhadap kunjungan (H₀: elastisitas = 1) + median CV belanja per kunjungan |
 | `model_equations.csv` | Teks persamaan yang ditampilkan |
 | `park_media.csv` | 63 foto + deskripsi + kredit lisensi + tautan sumber |
 
@@ -572,7 +578,7 @@ Catatan: peta dasar OpenStreetMap tetap membawa warna aslinya; yang monokrom ada
 ## 9. Daftar periksa sebelum publikasi
 
 - [ ] Verifikasi 68 tanggal hari bebas biaya di nps.gov; ubah `verified = TRUE` bila cocok.
-- [ ] Periksa ulang luas Indiana Dunes dan Petrified Forest.
+- [x] Periksa ulang luas Indiana Dunes dan Petrified Forest (dikoreksi 2026-12-03: 15.349 dan 221.391 acre, sumber NPS).
 - [ ] Unduh ulang data BRFSS 2016–2024 dan bandingkan dengan hasil perbaikan heuristik.
 - [ ] Pastikan laporan NPS 2025 belum terbit; bila sudah, perbarui Model 2.
 - [ ] Cek kembali kredit dan lisensi foto di `park_media.csv`, terutama jika dasbor dipakai di luar ruang kelas.

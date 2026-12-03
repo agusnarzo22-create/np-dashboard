@@ -37,6 +37,9 @@ MODEL 2 -- economic value of visits (park and year fixed effects)
   wrote model2_coef.csv             1 rows
   wrote model2_fit.csv              1 rows
   wrote model2_worked.csv           3 rows
+  wrote model2_pervisit_test.csv    1 rows
+  spending per visit on visits: b = -0.0263 (se 0.0180, p = 0.144)
+  median within-park CV of spending per visit: 8.29%
   elasticity = 0.9737 (se 0.0180, p = 2.86e-207)
   within R2 = 0.8454 | N = 554 | parks = 63
 

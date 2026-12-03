@@ -247,8 +247,8 @@ fit1 <- tibble(
   n_months = n_distinct(d1$date),
   n_terms = length(coef(m1)),
   r2_within = r2_full,
-  r2_without_climate = r2_ne,
-  r2_without_economy = r2_nc,
+  r2_without_climate = r2_nc,
+  r2_without_economy = r2_ne,
   f_statistic = as.numeric(summary(m1)$fstatistic["statistic"]),
   se_method = "cluster-robust by park (Arellano, HC1)",
   estimator = "within estimator with park fixed effects",
@@ -322,7 +322,7 @@ head2("MODEL 2 -- economic value of visits (park and year fixed effects)")
 d2 <- spending %>%
   filter(!is.na(log_spending_real), !is.na(log_visits), visits > 0) %>%
   select(park_id, park_name, year, log_spending_real, log_visits, visits,
-         spending_usd, spending_real_usd)
+         spending_usd, spending_real_usd, spending_per_visit)
 
 say("  rows: ", nrow(d2), " | parks: ", n_distinct(d2$park_id),
     " | years: ", paste(range(d2$year), collapse = "-"))
@@ -369,6 +369,40 @@ worked2 <- tibble(
                     format(round(mean_spend * ((1.10^elasticity) - 1)), big.mark = ",")))
 )
 write_out(worked2, "model2_worked.csv")
+
+# --- saturation check: does spending per visit fall as visits rise? ---------
+# The headline elasticity is close to 1 partly by construction: NPS builds the
+# spending series as visits x average spending per visitor.  The informative
+# question is therefore whether spending PER VISIT responds to volume.  If the
+# coefficient below is indistinguishable from zero, the elasticity is a
+# proportional relationship rather than evidence of a behavioural response.
+d2b <- d2 %>%
+  filter(!is.na(spending_per_visit), spending_per_visit > 0) %>%
+  mutate(log_spv = log(spending_per_visit))
+
+m2b <- plm(log_spv ~ log_visits, data = pdata.frame(d2b, index = c("park_id", "year")),
+           model = "within", effect = "twoways")
+cb2 <- cluster_ct(m2b)
+
+cv_by_park <- d2b %>%
+  group_by(park_id) %>%
+  summarise(cv = sd(spending_per_visit) / mean(spending_per_visit), .groups = "drop")
+
+spv_test <- tibble(
+  term = "log_visits",
+  estimate = cb2$estimate[cb2$term == "log_visits"],
+  std_error = cb2$std_error[cb2$term == "log_visits"],
+  p_value = cb2$p_value[cb2$term == "log_visits"],
+  n_obs = nobs(m2b),
+  r2_within = rsq_within(m2b),
+  median_cv_spending_per_visit = median(cv_by_park$cv, na.rm = TRUE)
+)
+write_out(spv_test, "model2_pervisit_test.csv")
+
+say(sprintf("  spending per visit on visits: b = %.4f (se %.4f, p = %.3f)",
+            spv_test$estimate, spv_test$std_error, spv_test$p_value))
+say(sprintf("  median within-park CV of spending per visit: %.2f%%",
+            100 * spv_test$median_cv_spending_per_visit))
 
 say(sprintf("  elasticity = %.4f (se %.4f, p = %.2e)", elasticity,
             coefs2$std_error[1], coefs2$p_value[1]))

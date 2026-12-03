@@ -142,6 +142,23 @@ np_css <- HTML("
   .main-header .navbar .nav > li > a { color: var(--text-primary) !important; }
   .np-lang span.i18n { color: var(--text-primary) !important; }
 
+  /* project title block: the topic and the period must be readable in the
+     first screen, before any chart */
+  .np-page-title { padding: 18px 20px 6px; }
+  .np-page-title h1 {
+    font-family: var(--font-serif) !important; font-size: 27px; font-weight: 400;
+    letter-spacing: -.4px; color: var(--text-primary); margin: 0 0 4px; line-height: 1.15;
+  }
+  .np-page-title p { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+  .np-page-title .np-page-meta {
+    font-size: 11px; color: #979D98; margin-top: 6px; letter-spacing: .01em;
+  }
+  .np-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--primary); background: var(--primary-tint);
+    border-radius: 5px; padding: 2px 6px; margin-right: 8px; vertical-align: 1px;
+  }
+
   /* content shell */
   .content-wrapper {
     margin: 14px 14px 14px 236px; border-radius: var(--radius-shell);
@@ -393,11 +410,26 @@ np_css <- HTML("
              fill: none; stroke: currentColor; stroke-width: 1.7;
              stroke-linecap: round; stroke-linejoin: round; }
 
-  @media (max-width: 768px) {
+  @media (max-width: 820px) {
+    /* below tablet the sidebar becomes an overlay drawer: it slides in from
+       the left, dims the page behind it, and closes on a tap outside */
+    .main-sidebar {
+      width: 240px !important; z-index: 900;
+      left: 0 !important; /* AdminLTE parks it at -230px on small screens */
+      transform: translateX(-100%); transition: transform 200ms ease;
+    }
+    body.sidebar-open .main-sidebar { transform: none; }
+    .np-veil { display: none; }
+    body.sidebar-open .np-veil {
+      display: block; position: fixed; inset: 0; z-index: 850;
+      background: rgba(17,35,9,.32);
+    }
     .content-wrapper,
     body.sidebar-collapse .content-wrapper { margin: 8px !important; border-radius: 18px; }
-    .main-sidebar { width: 220px !important; }
+    .np-side-toggle { left: 12px !important; top: 12px !important; }
+    body.sidebar-open .np-side-toggle { left: 212px !important; }
     .small-box h3 { font-size: 22px; }
+    .np-page-title h1 { font-size: 21px; }
   }
 ")
 
@@ -416,16 +448,38 @@ np_js <- HTML("
   $(document).on('shiny:inputchanged', function (e) {
     if (e.name === 'lang') npApplyLang(e.value);
   });
+
+  // Overlay used by the mobile drawer. Created on demand so the handler below
+  // never depends on the sidebar being in the DOM yet.
+  function npEnsureVeil() {
+    if (document.querySelector('.np-veil')) return;
+    var veil = document.createElement('div');
+    veil.className = 'np-veil';
+    veil.addEventListener('click', function () {
+      document.body.classList.remove('sidebar-open');
+    });
+    document.body.appendChild(veil);
+  }
+
+  // Delegated click: works whether the toggle is rendered before or after
+  // this script runs, and survives Shiny re-rendering the sidebar.
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.np-side-toggle') : null;
+    if (!btn) return;
+    if (window.matchMedia('(max-width: 820px)').matches) {
+      npEnsureVeil();
+      document.body.classList.toggle('sidebar-open');
+    } else {
+      document.body.classList.toggle('sidebar-collapse');
+    }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     npApplyLang('en');
     document.querySelectorAll('.sidebar-menu a').forEach(function (a) {
       a.setAttribute('title', a.innerText.trim());
     });
-    var toggle = document.querySelector('.np-side-toggle');
-    if (toggle) toggle.addEventListener('click', function () {
-      var collapsed = document.body.classList.toggle('sidebar-collapse');
-      document.body.classList.toggle('sidebar-open', !collapsed);
-    });
+    npEnsureVeil();
     new MutationObserver(function () { npApplyLang(); })
       .observe(document.body, { childList: true, subtree: true });
   });
@@ -494,6 +548,7 @@ np_icon_sprite <- HTML("
 
 ui <- dashboardPage(
   skin = "green",
+  title = "U.S. National Parks Access Dashboard",
   dashboardHeader(title = "", titleWidth = 220),
   dashboardSidebar(
     width = 220,
@@ -541,6 +596,14 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 1
       tabItem(tabName = "overview",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("U.S. National Parks Access Dashboard",
+                      "Dasbor Akses Taman Nasional AS")),
+          tags$p(txt("Economy, climate and public access to nature, 2016-2025",
+                     "Ekonomi, iklim, dan akses publik ke alam, 2016-2025")),
+          tags$p(class = "np-page-meta",
+                 txt("63 national parks · 7,560 park-months · January 2016 - December 2025",
+                     "63 taman nasional · 7.560 taman-bulan · Januari 2016 - Desember 2025"))),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("The problem, and what this dashboard studies",
@@ -566,7 +629,8 @@ ui <- dashboardPage(
               title = txt("Visits per year", "Kunjungan per tahun"),
               plotlyOutput("ov_year", height = 300)),
           box(width = 5, status = "success",
-              title = txt("Main finding", "Temuan utama"),
+              title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
+                              txt("Main finding", "Temuan utama")),
               uiOutput("ov_finding"))
         ),
         fluidRow(
@@ -578,6 +642,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 2
       tabItem(tabName = "map",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Map & Parks", "Peta & Taman")),
+          tags$p(txt("Where the 63 parks are, how crowded each one is, and what a single park looks like up close",
+                     "Di mana 63 taman itu, seberapa ramai masing-masing, dan seperti apa satu taman bila dilihat dari dekat"))),
         fluidRow(
           box(width = 8, status = "primary",
               title = txt("Where the parks are, and how busy they are",
@@ -603,6 +671,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 3
       tabItem(tabName = "climate",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Climate & Season", "Iklim & Musim")),
+          tags$p(txt("Weather is the strongest force behind when people show up: temperature has a comfortable ceiling, rain barely matters",
+                     "Cuaca adalah kekuatan terkuat di balik kapan orang datang: suhu punya batas nyaman, hujan hampir tidak berpengaruh"))),
         fluidRow(
           box(width = 7, status = "primary",
               title = txt("Seasonal pattern: average visits by month and year",
@@ -629,7 +701,8 @@ ui <- dashboardPage(
         ),
         fluidRow(
           box(width = 12, status = "success",
-              title = txt("What this means for a visit", "Apa artinya untuk sebuah kunjungan"),
+              title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
+                              txt("What this means for a visit", "Apa artinya untuk sebuah kunjungan")),
               uiOutput("cl_advice"))
         ),
         fluidRow(
@@ -641,6 +714,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 4
       tabItem(tabName = "economy",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Economy & Access", "Ekonomi & Akses")),
+          tags$p(txt("Gas prices, unemployment, sentiment and income, checked against the visits curve - plus the fee-free days meant to pull people in",
+                     "Harga bensin, pengangguran, sentimen dan pendapatan, diuji terhadap kurva kunjungan - ditambah hari bebas biaya yang dimaksudkan menarik orang datang"))),
         fluidRow(
           box(width = 8, status = "primary",
               title = txt("Visits and the national economy", "Kunjungan dan ekonomi nasional"),
@@ -681,6 +758,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 5
       tabItem(tabName = "covid",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("COVID-19", "COVID-19")),
+          tags$p(txt("The shutdown, the rebound, and which kinds of parks came back fastest - the shock that shows how fragile access really is",
+                     "Penutupan, pemulihan, dan jenis taman mana yang paling cepat kembali - guncangan yang menunjukkan betapa rapuhnya akses"))),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("Average visits across parks, March 2020 marked",
@@ -710,6 +791,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 6
       tabItem(tabName = "reg1",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Determinants (Model 1)", "Determinan (Model 1)")),
+          tags$p(txt("Two-way fixed effects on 7,560 park-months: what moves visits inside a park, once the park and the year are held constant",
+                     "Efek tetap dua arah pada 7.560 taman-bulan: apa yang menggerakkan kunjungan di dalam satu taman, setelah taman dan tahun ditahan konstan"))),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("Model 1: what determines monthly visits?",
@@ -777,13 +862,18 @@ ui <- dashboardPage(
         ),
         fluidRow(
           box(width = 12, status = "success",
-              title = txt("What Model 1 concludes", "Kesimpulan Model 1"),
+              title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
+                              txt("What Model 1 concludes", "Kesimpulan Model 1")),
               uiOutput("r1_takeaway"))
         )
       ),
 
       # ------------------------------------------------------------------ 7
       tabItem(tabName = "reg2",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Economic Value (Model 2)", "Nilai Ekonomi (Model 2)")),
+          tags$p(txt("How much real spending a park's visits support, and whether that value per visit falls as a park gets busier",
+                     "Berapa belanja riil yang ditopang kunjungan sebuah taman, dan apakah nilai per kunjungan turun ketika taman makin ramai"))),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("Model 2: what is a visit worth to the local economy?",
@@ -824,13 +914,18 @@ ui <- dashboardPage(
         ),
         fluidRow(
           box(width = 12, status = "success",
-              title = txt("What Model 2 concludes", "Kesimpulan Model 2"),
+              title = tagList(tags$span(class = "np-tag", txt("Insight", "Intisari")),
+                              txt("What Model 2 concludes", "Kesimpulan Model 2")),
               uiOutput("r2_takeaway"))
         )
       ),
 
       # ------------------------------------------------------------------ 8
       tabItem(tabName = "finder",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Park Finder", "Pencari Taman")),
+          tags$p(txt("Weight what you care about - quiet, weather, cost, distance - and the parks re-rank in front of you",
+                     "Beri bobot pada hal yang Anda pedulikan - ketenangan, cuaca, biaya, jarak - dan taman akan berperingkat ulang di depan Anda"))),
         fluidRow(
           box(width = 12, status = "info",
               title = txt("Which park fits what you want?", "Taman mana yang cocok dengan keinginan Anda?"),
@@ -866,6 +961,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 9
       tabItem(tabName = "business",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("Business Ideas", "Ide Bisnis")),
+          tags$p(txt("One concrete idea per park, each traced back to that park's own numbers - a shortlist, not a market study",
+                     "Satu ide konkret per taman, masing-masing ditelusuri ke angka taman itu sendiri - daftar pendek, bukan studi pasar"))),
         fluidRow(
           box(width = 12, status = "info",
               title = txt("Where is the business opportunity?", "Di mana peluang bisnisnya?"),
@@ -902,6 +1001,10 @@ ui <- dashboardPage(
 
       # ------------------------------------------------------------------ 10
       tabItem(tabName = "about",
+        tags$div(class = "np-page-title",
+          tags$h1(txt("About the Data", "Tentang Data")),
+          tags$p(txt("Where every number comes from, what was cleaned or overridden, and the limits a reader should keep in mind",
+                     "Dari mana setiap angka berasal, apa yang dibersihkan atau ditimpa, dan batasan yang perlu diingat pembaca"))),
         fluidRow(
           box(width = 12, status = "primary",
               title = txt("Can the data carry the claim?", "Apakah datanya layak?"),
@@ -2394,13 +2497,14 @@ server <- function(input, output, session) {
 
   output$r2_scatter_note <- renderUI({
     lg <- lang()
+    eps <- fmt_num(DATA$m2_coef$estimate[1], 3)
     help_box(lg,
-      paste0("<p>Each dot is one park-year. Both axes are logs, so the slope of the line is the elasticity: the fitted line says a 1% move on the horizontal axis goes with a 0.97% move on the vertical one. ",
-             "The line is a plain OLS guide; the estimate itself removes park and year means, so a park being permanently larger does not create the relationship.</p>",
-             "<p>Dots above the line earned more spending than their visit count predicts - usually parks with lodging and tours inside the gateway economy. Dots below it are day-trip parks where visitors spend less locally.</p>"),
-      paste0("<p>Setiap titik adalah satu taman-tahun. Kedua sumbu dalam log, sehingga kemiringan garis adalah elastisitas: garis yang dipasang mengatakan pergerakan 1% pada sumbu horizontal berjalan dengan 0,97% pada sumbu vertikal. ",
-             "Garisnya adalah panduan OLS biasa; estimasinya sendiri menghapus rata-rata taman dan tahun, sehingga taman yang permanen lebih besar tidak menciptakan hubungan itu.</p>",
-             "<p>Titik di atas garis memperoleh belanja lebih banyak daripada yang diprediksi jumlah kunjungannya - biasanya taman dengan penginapan dan tur di ekonomi penyangga. Titik di bawahnya adalah taman kunjungan sehari yang belanja lokalnya lebih kecil.</p>"),
+      paste0("<p>Each dot is one park-year; both axes are logs. The <b>dotted line</b> is a plain OLS fit through the whole cloud (slope about 0.72): it mixes differences between parks with differences over time. ",
+             "The <b>solid line</b> is the within estimate reported above (slope ", eps, ") after park and year means are removed - that is the elasticity, and it is steeper because it compares a park with itself.</p>",
+             "<p>Dots above the solid line earned more spending than their visit count predicts - usually parks with lodging and tours in the gateway economy. Dots below it are day-trip parks where visitors spend less locally.</p>"),
+      paste0("<p>Setiap titik adalah satu taman-tahun; kedua sumbu dalam log. <b>Garis titik-titik</b> adalah OLS biasa melalui seluruh sebaran (kemiringan sekitar 0,72): ia mencampur perbedaan antar taman dengan perbedaan antar waktu. ",
+             "<b>Garis penuh</b> adalah estimasi within yang dilaporkan di atas (kemiringan ", eps, ") setelah rata-rata taman dan tahun dihapus - itulah elastisitasnya, dan lebih curam karena membandingkan taman dengan dirinya sendiri.</p>",
+             "<p>Titik di atas garis penuh memperoleh belanja lebih banyak daripada yang diprediksi jumlah kunjungannya - biasanya taman dengan penginapan dan tur di ekonomi penyangga. Titik di bawahnya adalah taman kunjungan sehari yang belanja lokalnya lebih kecil.</p>"),
       title_en = "How to read the cloud", title_id = "Cara membaca sebaran")
   })
 
@@ -2440,19 +2544,31 @@ server <- function(input, output, session) {
     ten <- DATA$m2_worked$effect_value[DATA$m2_worked$id == "ten_pct"]
     dollars <- DATA$m2_worked$effect_value[DATA$m2_worked$id == "dollar"]
     mean_spend <- mean(DATA$spending$spending_real_usd, na.rm = TRUE)
+    p_spv <- DATA$m2_spv$p_value[1]
+    cv_spv <- 100 * DATA$m2_spv$median_cv_spending_per_visit[1]
+    spv <- DATA$park_summary$spending_per_visit_latest
+    med_spv <- median(spv, na.rm = TRUE); lo_spv <- min(spv, na.rm = TRUE); hi_spv <- max(spv, na.rm = TRUE)
     items <- if (lg == "id") c(
       paste0("<b>Belanja bergerak hampir sebanding dengan kunjungan.</b> Elastisitas ", fmt_num(e, 3),
-             " (95% CI ", fmt_num(lo, 3), "-", fmt_num(hi, 3), "). Intervalnya memuat 1, jadi data konsisten dengan aturan sederhana: kunjungan 1% lebih tinggi, belanja 1% lebih tinggi."),
+             " (95% CI ", fmt_num(lo, 3), "-", fmt_num(hi, 3), "). Intervalnya memuat 1, dan uji ekuivalen pada belanja per kunjungan memberi p = ", fmt_p(p_spv),
+             ", jadi keseimbangan proporsional tidak bisa ditolak."),
+      paste0("<b>Sebagian itu memang melekat pada data.</b> NPS menyusun seri belanja dari kunjungan dikali belanja rata-rata per pengunjung, dan di dalam satu taman belanja per kunjungan hanya berubah sekitar ",
+             fmt_num(cv_spv, 1), "% (median antar tahun). Koefisien mendekati 1 karena itu lebih merupakan sifat data daripada temuan perilaku - jangan dibaca sebagai bukti bahwa setiap kunjungan tambahan otomatis membelanjakan uang sebanyak itu."),
+      paste0("<b>Yang informatif adalah levelnya, bukan kemiringannya.</b> Belanja per kunjungan berkisar ", fmt_usd(lo_spv), " sampai ", fmt_usd(hi_spv),
+             " dengan median ", fmt_usd(med_spv), ". Sebaran inilah yang bisa diubah kota penyangga - penginapan, pemandu, kuliner - sedangkan elastisitasnya hampir tidak."),
       paste0("<b>Dalam dolar, efeknya besar.</b> Kunjungan 10% lebih tinggi berkaitan dengan belanja ", fmt_signed(ten, 2),
              "% lebih tinggi, sekitar ", fmt_usd(dollars), " per taman-tahun pada rata-rata belanja ", fmt_usd(mean_spend), " (dolar 2024)."),
-      paste0("<b>Tidak ada bukti saturasi.</b> Dalam rentang data 2016-2024, taman tidak kehilangan belanja per kunjungan ketika menjadi lebih ramai; hubungannya lurus dalam log, bukan melengkung."),
       "<b>Ini bukan neraca sebab-akibat.</b> Belanja dan kunjungan saling memengaruhi: kapasitas penginapan dan promosi juga menarik kunjungan. Angka ini berguna untuk perencanaan kapasitas, bukan untuk mengklaim bahwa setiap kunjungan tambahan pasti menghasilkan belanja sebesar itu."
     ) else c(
       paste0("<b>Spending moves almost one-for-one with visits.</b> Elasticity ", fmt_num(e, 3),
-             " (95% CI ", fmt_num(lo, 3), "-", fmt_num(hi, 3), "). The interval contains 1, so the data are consistent with a simple rule: 1% more visits, about 1% more spending."),
+             " (95% CI ", fmt_num(lo, 3), "-", fmt_num(hi, 3), "). The interval contains 1, and the equivalent test on spending per visit gives p = ", fmt_p(p_spv),
+             ", so exact proportionality cannot be rejected."),
+      paste0("<b>Part of that is built into the data.</b> NPS derives its spending series from visits times average spending per visitor, and within a single park spending per visit moves by only about ",
+             fmt_num(cv_spv, 1), "% (median across years). A coefficient near 1 is therefore mostly a property of how the series is constructed, not a behavioural finding - it is not evidence that every extra visit spends that much."),
+      paste0("<b>What is informative is the level, not the slope.</b> Spending per visit runs from ", fmt_usd(lo_spv), " to ", fmt_usd(hi_spv),
+             ", with a median of ", fmt_usd(med_spv), ". That spread is what a gateway town can actually change - lodging, guides, food - while the elasticity is almost fixed."),
       paste0("<b>In dollars, that is large.</b> Ten percent more visits go with ", fmt_signed(ten, 2),
              "% more spending, about ", fmt_usd(dollars), " per park-year at the mean ", fmt_usd(mean_spend), " (2024 dollars)."),
-      "<b>No sign of saturation.</b> Within 2016-2024, parks do not lose spending per visit as they get busier; the relationship is straight in logs, not curved.",
       "<b>This is not a causal balance sheet.</b> Spending and visits reinforce each other: lodging capacity and promotion also attract visits. Use the number for capacity planning, not to claim that every extra visit is guaranteed to spend that much."
     )
     HTML(paste0("<ul style='font-size:12.5px;line-height:1.7;margin:0 0 0 16px;padding:0;color:#6B6F6D;'>",
@@ -2501,21 +2617,33 @@ server <- function(input, output, session) {
   })
 
   output$r2_scatter <- renderPlotly({
+    lg <- lang()
     d <- DATA$spending %>% filter(!is.na(log_visits), !is.na(log_spending_real))
     if (!nrow(d)) return(empty_plot(no_rows_msg()))
     fit <- lm(log_spending_real ~ log_visits, data = d)
     xs <- seq(min(d$log_visits), max(d$log_visits), length.out = 60)
-    line <- data.frame(x = xs, y = predict(fit, newdata = data.frame(log_visits = xs)))
+    pooled <- data.frame(x = xs, y = predict(fit, newdata = data.frame(log_visits = xs)))
+    # within estimate drawn through the centroid of the cloud, so the reader
+    # can see how much steeper it is than the pooled fit
+    eps <- DATA$m2_coef$estimate[1]
+    fe <- data.frame(x = xs, y = mean(d$log_spending_real) + eps * (xs - mean(d$log_visits)))
     plot_ly() %>%
       add_markers(data = d, x = ~log_visits, y = ~log_spending_real,
                   marker = list(size = 4, opacity = 0.35,
                                 color = unname(PAL["economy"])),
                   text = ~paste0(park_name, " ", year),
                   hovertemplate = "%{text}<br>log visits %{x:.2f}<br>log spending %{y:.2f}<extra></extra>") %>%
-      add_lines(data = line, x = ~x, y = ~y, line = list(color = "#112309", width = 2.2),
+      add_lines(data = pooled, x = ~x, y = ~y,
+                name = lang_pick("Simple OLS fit", "OLS sederhana", lg),
+                line = list(color = "#9AA39E", width = 1.8, dash = "dot"),
+                hoverinfo = "skip") %>%
+      add_lines(data = fe, x = ~x, y = ~y,
+                name = lang_pick("Within estimate", "Estimasi within", lg),
+                line = list(color = "#112309", width = 2.4),
                 hoverinfo = "skip") %>%
       layout(xaxis = list(title = "log(visits)"),
-             yaxis = list(title = lang_pick("log(real spending)", "log(belanja riil)", lang()))) %>%
+             yaxis = list(title = lang_pick("log(real spending)", "log(belanja riil)", lg)),
+             legend = list(orientation = "h", x = 0, y = 1.06, font = list(size = 10))) %>%
       plotly_base()
   })
 
@@ -2579,9 +2707,14 @@ server <- function(input, output, session) {
       near = input$pf_w_near, value = input$pf_w_value)
   })
 
+  # slider defaults, used both by the UI and by the reset button so that
+  # "reset" restores the starting ranking instead of flattening every weight
+  PF_W_DEFAULT <- c(quiet = 3, weather = 3, dry = 2, cheap = 3,
+                    steady = 3, unesco = 1, near = 2, value = 2)
+
   observeEvent(input$pf_reset, {
-    for (k in c("quiet", "weather", "dry", "cheap", "steady", "unesco", "near", "value"))
-      updateSliderInput(session, paste0("pf_w_", k), value = 3)
+    for (k in names(PF_W_DEFAULT))
+      updateSliderInput(session, paste0("pf_w_", k), value = unname(PF_W_DEFAULT[k]))
   })
 
   pf_res <- reactive({
@@ -2698,10 +2831,10 @@ server <- function(input, output, session) {
     lg <- lang()
     help_box(lg,
       paste0("<p><b>Score</b> is 0-100 relative to the 63 parks: 30% seasonality, 25% spending per visit, 20% remoteness, 15% recovery gap, 10% market size. ",
-             "<b>Based on</b> quotes the number that triggered the idea, and <b>Form</b> says what to build. Ideas are one per park, so the table is a shortlist, not a market study.</p>",
+             "<b>Based on</b> quotes the number that triggered the idea, and <b>Form</b> says what to build. Each park shows at most three ideas, so the table is a shortlist, not a market study.</p>",
              "<p>Use the CSV download for sorting and filtering outside the dashboard. Treat the score as a conversation starter: the next step is checking local permits, land status and seasonality on the ground.</p>"),
       paste0("<p><b>Skor</b> adalah 0-100 relatif terhadap 63 taman: 30% musiman, 25% belanja per kunjungan, 20% keterpencilan, 15% jarak pemulihan, 10% ukuran pasar. ",
-             "<b>Berdasarkan</b> mengutip angka pemicu ide, dan <b>Bentuk</b> menyebut apa yang dibangun. Ide satu per taman, jadi tabel ini adalah daftar pendek, bukan studi pasar.</p>",
+             "<b>Berdasarkan</b> mengutip angka pemicu ide, dan <b>Bentuk</b> menyebut apa yang dibangun. Setiap taman menampilkan paling banyak tiga ide, jadi tabel ini adalah daftar pendek, bukan studi pasar.</p>",
              "<p>Gunakan unduhan CSV untuk mengurutkan dan menyaring di luar dasbor. Perlakukan skor sebagai pembuka percakapan: langkah berikutnya adalah memeriksa izin lokal, status lahan, dan musiman di lapangan.</p>"),
       title_en = "How to read the ideas", title_id = "Cara membaca ide")
   })

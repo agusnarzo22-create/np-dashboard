@@ -366,7 +366,16 @@ hundred_acres <- which(!is.na(meta$area_acres) &
                        meta$area_acres >= 1000 & meta$area_acres < 2500)
 meta$area_flag[hundred_acres] <- "rescaled x100 (source mixed acres/hundreds of acres)"
 meta$area_acres[hundred_acres] <- meta$area_acres[hundred_acres] * 100
-meta$area_km2   <- meta$area_acres * ACRES_TO_KM2
+
+# Two parks are still wrong after the band rule; replace with the verified NPS
+# total acreage and keep the audit trail in area_flag.
+area_ov <- PARK_AREA_OVERRIDE[meta$park_id]
+area_hit <- !is.na(area_ov)
+if (any(area_hit)) {
+  meta$area_acres[area_hit] <- as.numeric(area_ov[area_hit])
+  meta$area_flag[area_hit] <- "overridden with NPS total acreage (source units mixed)"
+}
+meta$area_km2 <- meta$area_acres * ACRES_TO_KM2
 
 unesco <- unesco_raw %>%
   transmute(

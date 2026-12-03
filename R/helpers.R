@@ -81,7 +81,13 @@ plotly_base <- function(p, ...) {
                                  font = list(color = "#FFFFFF", size = 12)),
                margin = list(l = 60, r = 20, t = 30, b = 50),
                hovermode = "closest", ...) %>%
-    config(displayModeBar = FALSE)
+    # The toolbar appears on hover only: it makes the charts visibly
+    # interactive without adding permanent chrome to every panel.
+    config(displayModeBar = "hover", displaylogo = FALSE,
+           modeBarButtonsToRemove = c("select2d", "lasso2d", "autoScale2d",
+                                      "toggleSpikelines",
+                                      "hoverClosestCartesian",
+                                      "hoverCompareCartesian"))
 }
 
 empty_plot <- function(msg) {
@@ -104,20 +110,18 @@ load_dashboard_data <- function() {
   DATA$park_summary <- rd("park_summary.csv")
   DATA$media        <- rd("park_media.csv")
   DATA$macro        <- rd("macro_month.csv") %>% mutate(date = as.Date(date))
-  DATA$weather      <- rd("weather_month.csv")
   DATA$spending     <- rd("spending_year.csv")
-  DATA$mental       <- rd("mental_health_year.csv")
   DATA$free_days    <- rd("nps_free_days.csv")
   DATA$m1_coef      <- rd("model1_coef.csv")
   DATA$m1_contrib   <- rd("model1_contrib.csv")
   DATA$m1_fit       <- rd("model1_fit.csv")
   DATA$m1_tests     <- rd("model1_tests.csv")
   DATA$m1_vif       <- rd("model1_vif.csv")
-  DATA$m1_worked    <- rd("model1_worked.csv")
   DATA$m1_sens      <- rd("model1_sensitivity.csv")
   DATA$m2_coef      <- rd("model2_coef.csv")
   DATA$m2_fit       <- rd("model2_fit.csv")
   DATA$m2_worked    <- rd("model2_worked.csv")
+  DATA$m2_spv       <- rd("model2_pervisit_test.csv")
   DATA$equations    <- rd("model_equations.csv")
 
   # month names, both languages, indexed by month number
@@ -166,14 +170,6 @@ recovery_table <- function(panel) {
 }
 
 # ---- small ui helpers -------------------------------------------------------
-h4box <- function(title, ..., status = "primary", solidHeader = FALSE,
-                  width = 12, collapsible = FALSE) {
-  box(title = title, status = status, solidHeader = solidHeader,
-      width = width, collapsible = collapsible, ...)
-}
-
-note <- function(text) tags$p(class = "np-note", text)
-
 # Explainer block shown under a chart or a table. Bodies are HTML strings so a
 # page can bold the exact number it is explaining. `lg` comes from lang().
 help_box <- function(lg, en, id, title_en = "How to read this",
@@ -191,10 +187,6 @@ txt <- function(en, id) {
 # choose a plain string on the server, for render* functions
 # (named lang_pick to avoid masking dplyr::pick inside mutate())
 lang_pick <- function(en, id, lang = "en") if (identical(lang, "id")) id else en
-
-kpi <- function(value, subtitle, icon = NULL, color = "green") {
-  valueBox(value = value, subtitle = subtitle, icon = icon, color = color, width = 3)
-}
 
 # Thin outline icon used by the sidebar (definitions live in app.R's SVG sprite)
 nav_icon <- function(name) {

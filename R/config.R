@@ -25,16 +25,25 @@ raw_path <- function(f) file.path(RAW_DIR, f)
 #    IRMA writes "National Park of American Samoa"; every other source writes
 #    "American Samoa".  Without this map that park silently drops out of joins.
 # ---------------------------------------------------------------------------
+# Characters that appear as apostrophes, or as UTF-8 mojibake, in the source
+# files.  They are built at runtime so this file stays pure ASCII: a literal
+# curly apostrophe makes R warn "unable to translate ... to native encoding"
+# on Windows, which clutters every script run.
+CURLY_APOS  <- intToUtf8(0x2019)
+STRIP_CHARS <- paste0("[",
+                      intToUtf8(c(0x2018, 0x2019, 0x02BB, 0x27, 0xCA, 0xBB, 0xA0)),
+                      "]")
+
 PARK_ALIASES <- c(
   "National Park of American Samoa" = "American Samoa",
   "American Samoa National Park"    = "American Samoa",
-  "Hawai\u2019i Volcanoes"           = "Hawaii Volcanoes",
+  "Hawaii Volcanoes"                = "Hawaii Volcanoes",
   "Hawai'i Volcanoes"               = "Hawaii Volcanoes"
 )
 
 canonical_park_name <- function(x) {
   x <- trimws(gsub("[[:space:]]+", " ", as.character(x)))
-  x <- gsub("\u2019", "'", x, fixed = TRUE)
+  x <- gsub(CURLY_APOS, "'", x, fixed = TRUE)
   hit <- match(x, names(PARK_ALIASES))
   x[!is.na(hit)] <- unname(PARK_ALIASES[hit[!is.na(hit)]])
   x
@@ -44,8 +53,8 @@ park_id_of <- function(x) {
   x <- canonical_park_name(x)
   # drop apostrophes rather than turning them into separators, otherwise
   # "Hawai'i Volcanoes" and "Hawaii Volcanoes" become different keys.
-  # The mojibake markers below come from the spending file's encoding.
-  x <- gsub("[\u2018\u2019\u02bb'\u00ca\u00bb\u00a0]", "", x)
+  # STRIP_CHARS also covers the mojibake markers from the spending file.
+  x <- gsub(STRIP_CHARS, "", x)
   x <- iconv(x, to = "ASCII//TRANSLIT")
   x <- tolower(x)
   x <- gsub("[^a-z0-9]+", "_", x)
@@ -86,6 +95,18 @@ parse_park_size <- function(x) {
 }
 
 ACRES_TO_KM2 <- 0.0040468564224
+
+# Two rows cannot be repaired by the band heuristic in 01_clean_data.R because
+# the source file mixes acres, hundreds of acres and thousands of acres:
+#   Indiana Dunes   "2,182"  -> rescaled to 218,200 acres, but the park is 15,349
+#   Petrified Forest "146,9" -> read as 146,900 acres, but the park is 221,391
+# Values below are the total park area from the NPS fact sheet / Wikipedia
+# infobox, checked 2026-12-03.  Overrides are recorded in area_flag so the
+# About Data page keeps disclosing every manual correction.
+PARK_AREA_OVERRIDE <- c(
+  "indiana_dunes"    = 15349,
+  "petrified_forest" = 221391
+)
 
 # ---------------------------------------------------------------------------
 # 3. Reference: 50 largest U.S. metro centroids (approx., decimal degrees)
